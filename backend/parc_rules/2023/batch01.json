@@ -1,0 +1,324 @@
+[
+    {
+        "id": "PARC-COMP-001",
+        "parc_section": "2.1 / 2.4.5 / 2.6.9",
+        "requirement_text": "Report must state full name, professional affiliation, education, and relevant experience of each Competent Person; if a group, specify each member's responsibilities.",
+        "requirement_type": "presence_metadata",
+        "criticality": "critical",
+        "weight": 12,
+        "validation_method": "presence + metadata extraction (name, affiliation, degree, years), table/section detection for 'Competent Person' block",
+        "example_pass": "‘Competent Person: Dr. Jane Doe, MSc Geology, 15 years in sedimentary gold deposits; Member XYZ RPO; responsible for resource estimation (sections 5–7).’",
+        "example_fail": "Report states 'Prepared by Technical Team' with no individual CP names, credentials, or responsibility mapping.",
+        "tags": [
+            "CompetentPerson",
+            "Authorship",
+            "Metadata"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 2.1, 2.4.5, 2.6.9. :contentReference[oaicite:0]{index=0}"
+    },
+    {
+        "id": "PARC-COMP-002",
+        "parc_section": "2.3.1 / 2.3.4",
+        "requirement_text": "Competent Person must hold a relevant tertiary degree and at least five (5) years’ relevant experience in the style of mineralisation or type of deposit under consideration.",
+        "requirement_type": "content_validation",
+        "criticality": "critical",
+        "weight": 11,
+        "validation_method": "nlp semantic extraction for degree + numeric years detection + deposit-type matching",
+        "example_pass": "‘PhD Geology; 12 years’ experience in porphyry copper systems; experience includes resource estimation and exploration.’",
+        "example_fail": "‘Over 10 years’ experience’ with no indication of deposit type or relevant domain experience, or no degree stated.",
+        "tags": [
+            "CompetentPerson",
+            "Qualification",
+            "Experience"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 2.3.1, 2.3.4. :contentReference[oaicite:1]{index=1}"
+    },
+    {
+        "id": "PARC-COMP-003",
+        "parc_section": "2.3.5 / 4.3.2",
+        "requirement_text": "Competent Person must be a member in good standing of a Recognised Professional Organisation (RPO) or equivalent recognized by the PARC Assessment Committee.",
+        "requirement_type": "validation_crosscheck",
+        "criticality": "critical",
+        "weight": 12,
+        "validation_method": "regex to extract RPO name + cross-check against RPO registry (if available) or verify presence of RPO membership statement",
+        "example_pass": "‘Member, Geological Society of Uganda (RPO recognized by PARC Assessment Committee).’",
+        "example_fail": "No RPO membership declared or declared body not listed among recognized RPOs.",
+        "tags": [
+            "CompetentPerson",
+            "RPO",
+            "Membership"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 2.3.5, 4.3.2. :contentReference[oaicite:2]{index=2}"
+    },
+    {
+        "id": "PARC-COMP-004",
+        "parc_section": "2.4.1 - 2.4.7",
+        "requirement_text": "Where a team of Competent Persons is used, each member must meet the generic and specific sector requirements and explicitly state which parts of the report they are responsible for.",
+        "requirement_type": "presence_metadata",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "presence check for multiple CP entries + mapping of 'responsible for' phrases; detect sections assigned",
+        "example_pass": "Two CPs listed with: 'Dr A — Sampling & QA/QC (sections 3–4); Dr B — Resource Estimation & Modelling (sections 5–7).'",
+        "example_fail": "Multiple CP names listed but no indication which section each signed or is responsible for.",
+        "tags": [
+            "CompetentPerson",
+            "GroupResponsibility"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 2.4.1 to 2.4.7. :contentReference[oaicite:3]{index=3}"
+    },
+    {
+        "id": "PARC-COMP-005",
+        "parc_section": "2.5 / 2.4.9",
+        "requirement_text": "Competent Person shall be accredited by the PARC Assessment Committee on the recommendation of recognized RPOs (or show evidence of PARC accreditation where required).",
+        "requirement_type": "validation_crosscheck",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "presence of PARC-accreditation statement + cross-check (if registry available); else require uploaded accreditation evidence (document attachment)",
+        "example_pass": "‘Accredited by PARC Assessment Committee — accreditation ID: PARC-AC-2024-123’ or scanned accreditation letter in appendices.",
+        "example_fail": "No PARC accreditation indicated where PARC accreditation is required; only RPO membership shown without PARC accreditation when PARC mandates accreditation.",
+        "tags": [
+            "CompetentPerson",
+            "Accreditation",
+            "PARC"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 2.4.9 and related accreditation text. :contentReference[oaicite:4]{index=4}"
+    },
+    {
+        "id": "PARC-COMP-006",
+        "parc_section": "2.5 / 2.6.2",
+        "requirement_text": "Public reports shall be prepared by or under the direct supervision of the Competent Person who will sign and take ownership of the document.",
+        "requirement_type": "presence_signature",
+        "criticality": "critical",
+        "weight": 12,
+        "validation_method": "detect signature block / sign-off line with CP name + date; check that CP listed is same as signatory",
+        "example_pass": "Sign-off: 'I, Dr. X, as Competent Person, confirm this report' — signed and dated.",
+        "example_fail": "No sign-off or sign-off by an organizational officer without CP acknowledgment.",
+        "tags": [
+            "CompetentPerson",
+            "SignOff",
+            "Authorship"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.1.1 and 2.6.2. :contentReference[oaicite:5]{index=5}"
+    },
+    {
+        "id": "PARC-COMP-007",
+        "parc_section": "2.5 / 2.6.9",
+        "requirement_text": "Competent Person must include a declaration of competence asserting that information disclosed is in compliance with PARC and that the report may be published in its current form.",
+        "requirement_type": "presence_content",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "nlp entailment check for 'in compliance with PARC' style declaration",
+        "example_pass": "‘I confirm that, to the best of my knowledge, the information in this report is compliant with PARC and may be published.’",
+        "example_fail": "No declaration of compliance with PARC or ambiguous language.",
+        "tags": [
+            "CompetentPerson",
+            "Declaration",
+            "Compliance"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 2.6.9. :contentReference[oaicite:6]{index=6}"
+    },
+    {
+        "id": "PARC-COMP-008",
+        "parc_section": "2.6.5 - 2.6.6",
+        "requirement_text": "Competent Person must retain work files and supporting data for a minimum period (e.g., five years) and make them available for audit/verification where required.",
+        "requirement_type": "retention_check",
+        "criticality": "major",
+        "weight": 6,
+        "validation_method": "presence of 'work file retention' statement + attachments reference (work files) or stated retention period",
+        "example_pass": "‘Work files and supporting data retained for minimum five years and available on request’ with reference to archive location.",
+        "example_fail": "No statement of retention or claim that records are not retained.",
+        "tags": [
+            "CompetentPerson",
+            "Records",
+            "Retention"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 2.8.4 and 2.6.5 (retention and documentation). :contentReference[oaicite:7]{index=7}"
+    },
+    {
+        "id": "PARC-COMP-009",
+        "parc_section": "2.6.6 / 2.6.7",
+        "requirement_text": "Competent Person must not withhold material information that may affect value of the resource, financial markets, or the environment; materiality and transparency principles apply.",
+        "requirement_type": "content_presence",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "NLP checks for disclosure completeness; detect explicit mention of material risks and caveats; detect absence of expected critical disclosures",
+        "example_pass": "Report includes a 'Material Risks' section describing geological uncertainty, legal constraints, and environmental liabilities.",
+        "example_fail": "No discussion of material risks or omission of known data affecting valuation.",
+        "tags": [
+            "CompetentPerson",
+            "Materiality",
+            "Transparency"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 1.3 (materiality) and 2.6.6. :contentReference[oaicite:8]{index=8}"
+    },
+    {
+        "id": "PARC-COMP-010",
+        "parc_section": "2.5 / 3.1 - 3.4",
+        "requirement_text": "Competent Person must disclose conflicts of interest and any past or present business relationships with the reporting entity (financial interests, equity, consultancy, sponsorships).",
+        "requirement_type": "presence_content",
+        "criticality": "critical",
+        "weight": 9,
+        "validation_method": "presence detection for 'conflict of interest' or 'disclosure' statements; NLP extraction of entity names and relationship types",
+        "example_pass": "‘The Competent Person declares no direct or indirect financial interest in the project and has not been subject to disciplinary action.’",
+        "example_fail": "No COI disclosure or a statement that obscures the relationship ('commercial ties exist' without detail).",
+        "tags": [
+            "Ethics",
+            "ConflictOfInterest",
+            "Disclosure"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 3.2 and 2.6.6. :contentReference[oaicite:9]{index=9}"
+    },
+    {
+        "id": "PARC-COMP-011",
+        "parc_section": "3.3 - 3.6",
+        "requirement_text": "Competent Person must be in good standing with their RPO and must disclose any disciplinary proceedings or sanctions.",
+        "requirement_type": "validation_crosscheck",
+        "criticality": "major",
+        "weight": 7,
+        "validation_method": "presence of 'good standing' statement + optional cross-check with RPO disciplinary list where available",
+        "example_pass": "‘Member in good standing of RPO XYZ; no disciplinary actions recorded as at report date.’",
+        "example_fail": "Member claimed but no statement of standing; evidence of past sanctions not disclosed.",
+        "tags": [
+            "Ethics",
+            "RPO",
+            "Discipline"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 3.3 to 3.6. :contentReference[oaicite:10]{index=10}"
+    },
+    {
+        "id": "PARC-COMP-012",
+        "parc_section": "2.5 / 2.4.8",
+        "requirement_text": "Competent Person shall undertake Continuous Professional Development (CPD) as developed/approved by PARC Assessment Committee or RPO and declare CPD status where relevant.",
+        "requirement_type": "presence_validation",
+        "criticality": "minor",
+        "weight": 4,
+        "validation_method": "presence detection for CPD wording or CPD hours/courses listing; optional attachment check for CPD certificate",
+        "example_pass": "‘CPD: 20 hours in last 12 months; courses on resource estimation and QA/QC.’",
+        "example_fail": "No mention of CPD or ongoing professional development.",
+        "tags": [
+            "CompetentPerson",
+            "CPD"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 2.4.8. :contentReference[oaicite:11]{index=11}"
+    },
+    {
+        "id": "PARC-COMP-013",
+        "parc_section": "2.6.1 - 2.6.4",
+        "requirement_text": "Competent Person has primary responsibility for public and environmental protection, must ensure materiality and transparency in reporting and must act to protect the public interest.",
+        "requirement_type": "content_presence",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "NLP detection of duty statements and explicit wording of responsibilities (public protection, transparency, materiality)",
+        "example_pass": "Report contains 'The Competent Person attests that the reporting has been prepared with regard to public and environmental protection and with materiality and transparency principles.'",
+        "example_fail": "No statements that align CP duties to public/environmental protection or materiality/transparency principles.",
+        "tags": [
+            "CompetentPerson",
+            "Duty",
+            "PublicProtection"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 2.6.1 to 2.6.4. :contentReference[oaicite:12]{index=12}"
+    },
+    {
+        "id": "PARC-COMP-014",
+        "parc_section": "2.5 / 2.6.9 / Appendix B",
+        "requirement_text": "Competent Person must complete and attach the PARC self-assessment template (as provided in Appendix B-L) appropriate to the report type, or include equivalent evidence of competence.",
+        "requirement_type": "file_attachment_presence",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "check for presence of Appendix B-like self-assessment form or equivalently structured statement; verify required fields present",
+        "example_pass": "Appendix B self-assessment form present, filled, and signed by CP for exploration and estimation activities.",
+        "example_fail": "No self-assessment template or only a short CV without the structured self-assessment.",
+        "tags": [
+            "CompetentPerson",
+            "SelfAssessment",
+            "AppendixB"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 2.5 and Appendix references (Appendix B-L). :contentReference[oaicite:13]{index=13}"
+    },
+    {
+        "id": "PARC-COMP-015",
+        "parc_section": "2.7 / 2.8",
+        "requirement_text": "Where a Competent Valuator or Competent Expert is used, the report must disclose reliance on supporting technical reports, identify which CPs provided verification, and disclose any independence constraints.",
+        "requirement_type": "content_presence",
+        "criticality": "major",
+        "weight": 7,
+        "validation_method": "NLP extraction for 'reliance on' language + presence of references to technical reports and verifier names",
+        "example_pass": "‘Competent Valuator relied on Technical Report by Dr X; verification by Competent Person Y is documented in section 10.’",
+        "example_fail": "Valuation presented with no disclosure of sources or verification steps and no identification of verifiers.",
+        "tags": [
+            "CompetentValuator",
+            "Reliance",
+            "Verification"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 2.7 and 2.8. :contentReference[oaicite:14]{index=14}"
+    },
+    {
+        "id": "PARC-ETH-001",
+        "parc_section": "3.1 - 3.6",
+        "requirement_text": "The report must include an ethics statement that CPs will comply with RPO codes of conduct; the report must provide details of the complaints and disciplinary mechanism and whether any complaints exist.",
+        "requirement_type": "presence_content",
+        "criticality": "major",
+        "weight": 6,
+        "validation_method": "presence of ethics/complaints section; NLP check for RPO code of conduct wording and disclosure of complaints (if any)",
+        "example_pass": "Report includes 'CPs will comply with RPO codes; no complaints pending; any prior complaints resolved are summarized.'",
+        "example_fail": "No ethics statement or no mention of complaints/disciplinary status.",
+        "tags": [
+            "Ethics",
+            "Discipline",
+            "Complaints"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 3.1 to 3.6. :contentReference[oaicite:15]{index=15}"
+    },
+    {
+        "id": "PARC-ETH-002",
+        "parc_section": "3.4 - 3.5",
+        "requirement_text": "The report must disclose any findings of RPO investigations or sanctions affecting the Competent Person and whether such findings have been communicated to the PARC Assessment Committee.",
+        "requirement_type": "presence_validation",
+        "criticality": "major",
+        "weight": 6,
+        "validation_method": "presence detection for 'sanction'/'investigation' and named RPO action, optional cross-check with published PARC/RPO notices",
+        "example_pass": "‘RPO completed investigation in 2022; sanctions applied; PARC Assessment Committee was notified; details appended.’",
+        "example_fail": "No disclosure where public record shows a sanction (flag for manual check).",
+        "tags": [
+            "Ethics",
+            "RPO",
+            "Sanctions"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 3.4 and 3.5. :contentReference[oaicite:16]{index=16}"
+    },
+    {
+        "id": "PARC-ETH-003",
+        "parc_section": "3.5.1 - 3.6",
+        "requirement_text": "PARC requires that complaints procedures and disciplinary actions be managed confidentially and documented; reports should include whether any complaint has been filed and its status where material.",
+        "requirement_type": "presence_content",
+        "criticality": "minor",
+        "weight": 3,
+        "validation_method": "presence detection for complaint/discipline section and summary statement (if applicable)",
+        "example_pass": "‘No complaints filed as at report date’ or 'One complaint filed (summary) — currently under investigation; outcome pending.'",
+        "example_fail": "No mention at all of complaints or the existence of a complaints process where such would be expected.",
+        "tags": [
+            "Ethics",
+            "Complaints",
+            "Procedure"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 3.5 and 3.6. :contentReference[oaicite:17]{index=17}"
+    }
+]

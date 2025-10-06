@@ -1,0 +1,311 @@
+[
+    {
+        "id": "PARC-CLASS-001",
+        "parc_section": "5.1 / Table 3 / Figure 2",
+        "requirement_text": "Mineral Resource classification must use AMREC codes with E-F-G axis system (E=Economic, F=Feasibility, G=Geological confidence) and state classification category clearly.",
+        "requirement_type": "content_classification",
+        "criticality": "critical",
+        "weight": 12,
+        "validation_method": "regex detection for E[1-3]F[1-3]G[1-4] codes + nlp verification of classification explanation",
+        "example_pass": "Resource classified as E2F2G1 (Potentially Viable Project with high geological confidence): 5.2 Mt @ 2.1% Cu based on detailed drilling.",
+        "example_fail": "Resource tonnage reported as 'Indicated' without AMREC E-F-G classification or explanation of confidence levels.",
+        "tags": [
+            "Classification",
+            "AMREC",
+            "EFG",
+            "ResourceEstimate"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.1, Table 3, and Figure 2 (AMREC classification system)"
+    },
+    {
+        "id": "PARC-CLASS-002",
+        "parc_section": "5.1.2 / Table 3",
+        "requirement_text": "Geological confidence (G-axis) must be justified based on data density, continuity evidence, and sampling quality with clear explanation of G1, G2, G3, or G4 assignment.",
+        "requirement_type": "content_justification",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "nlp semantic check for geological confidence justification + data density metrics + G-axis reasoning",
+        "example_pass": "G1 classification justified by: 25m x 25m drill spacing, geological continuity confirmed between holes, and systematic sampling with acceptable QA/QC.",
+        "example_fail": "G2 classification assigned without explaining data spacing, continuity evidence, or sampling quality supporting this confidence level.",
+        "tags": [
+            "Classification",
+            "GeologicalConfidence",
+            "G-Axis",
+            "DataDensity"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.2 and Table 3 (geological confidence categories)"
+    },
+    {
+        "id": "PARC-CLASS-003",
+        "parc_section": "5.1.3 / 5.1.4",
+        "requirement_text": "Feasibility confidence (F-axis) must reflect level of technical and economic studies completed, with F1 requiring feasibility study, F2 pre-feasibility, F3 preliminary assessment.",
+        "requirement_type": "validation_crosscheck",
+        "criticality": "critical",
+        "weight": 11,
+        "validation_method": "cross-check F-axis assignment against stated study level + presence of appropriate technical studies",
+        "example_pass": "F1 classification supported by completed bankable feasibility study including detailed mine plan, processing design, and financial model.",
+        "example_fail": "F1 classification claimed but only preliminary scoping study completed without detailed feasibility analysis.",
+        "tags": [
+            "Classification",
+            "FeasibilityConfidence",
+            "F-Axis",
+            "TechnicalStudies"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.1.3 and 5.1.4 (feasibility confidence levels)"
+    },
+    {
+        "id": "PARC-CLASS-004",
+        "parc_section": "5.1.5 / 5.2",
+        "requirement_text": "Economic confidence (E-axis) must be based on market analysis, cost estimates, and economic parameters with E1 requiring demonstrated economic viability, E2 potential viability, E3 prospective.",
+        "requirement_type": "content_validation",
+        "criticality": "major",
+        "weight": 9,
+        "validation_method": "nlp check for economic analysis + numeric validation of cost estimates + market analysis presence",
+        "example_pass": "E1 classification based on: positive NPV at current commodity prices, detailed cost estimates, and confirmed off-take agreements.",
+        "example_fail": "E1 classification without economic analysis or E2 assigned without explaining potential economic viability basis.",
+        "tags": [
+            "Classification",
+            "EconomicConfidence",
+            "E-Axis",
+            "EconomicViability"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.1.5 and 5.2 (economic confidence categories)"
+    },
+    {
+        "id": "PARC-RES-001",
+        "parc_section": "5.1.4 / Table C1",
+        "requirement_text": "Potentially Viable Projects (E2F2G1/G2/G3) must include tonnage, grade, cut-off parameters, estimation method, and confidence level with supporting data from Table C1.",
+        "requirement_type": "content_detailed",
+        "criticality": "critical",
+        "weight": 12,
+        "validation_method": "table detection for tonnage/grade + cut-off validation + estimation method description + Table C1 compliance check",
+        "example_pass": "Potentially Viable Project E2F2G1: 8.5 Mt @ 1.8 g/t Au above 0.5 g/t cut-off; estimated by ordinary kriging on 25m x 25m grid with supporting Table C1 data.",
+        "example_fail": "Resource estimate given as tonnage and grade only without cut-off parameters, estimation method, or supporting exploration data.",
+        "tags": [
+            "ResourceEstimate",
+            "PotentiallyViableProject",
+            "Tonnage",
+            "Grade",
+            "CutOff"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.4 and Table C1 requirements"
+    },
+    {
+        "id": "PARC-RES-002",
+        "parc_section": "5.1.5",
+        "requirement_text": "Viable Projects (E1F1G1/G2) must demonstrate economic viability through completed feasibility studies and include dilution factors, mining recovery, and controlling factors.",
+        "requirement_type": "content_evidence",
+        "criticality": "critical",
+        "weight": 12,
+        "validation_method": "feasibility study validation + dilution/recovery factors + controlling factors assessment + economic demonstration",
+        "example_pass": "Viable Project E1F1G1: 6.2 Mt @ 1.9 g/t Au (including 15% dilution, 95% mining recovery); supported by bankable feasibility study with positive economics.",
+        "example_fail": "Viable Project claimed without feasibility study support or without accounting for dilution and mining losses.",
+        "tags": [
+            "ViableProject",
+            "FeasibilityStudy",
+            "Dilution",
+            "MiningRecovery",
+            "ControllingFactors"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.5 (Viable Projects requirements)"
+    },
+    {
+        "id": "PARC-RES-003",
+        "parc_section": "5.1.4.1",
+        "requirement_text": "Database integrity must be demonstrated including data validation, survey accuracy, sample security, and geological interpretation consistency.",
+        "requirement_type": "content_evidence",
+        "criticality": "major",
+        "weight": 9,
+        "validation_method": "nlp check for database validation procedures + survey accuracy statements + data integrity evidence",
+        "example_pass": "Database integrity confirmed through: electronic data validation, survey accuracy ±1m, chain-of-custody procedures, and geological model validation.",
+        "example_fail": "Resource estimate presented without demonstrating database integrity or data validation procedures.",
+        "tags": [
+            "DatabaseIntegrity",
+            "DataValidation",
+            "SurveyAccuracy",
+            "DataSecurity"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.4.1"
+    },
+    {
+        "id": "PARC-EST-001",
+        "parc_section": "5.1.4.1 / 5.1.5",
+        "requirement_text": "Estimation methodology must be described including geostatistical analysis, block model parameters, search parameters, and validation procedures.",
+        "requirement_type": "content_detailed",
+        "criticality": "major",
+        "weight": 10,
+        "validation_method": "nlp detection for estimation method keywords + geostatistical parameters + block model specifications + validation description",
+        "example_pass": "Estimation by ordinary kriging: variogram analysis, 25m x 25m x 10m blocks, 150m search radius, validated by visual and statistical checks.",
+        "example_fail": "Resource estimate methodology not described or insufficient detail on estimation parameters and validation.",
+        "tags": [
+            "EstimationMethod",
+            "Geostatistics",
+            "BlockModel",
+            "Validation"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.1.4.1 and 5.1.5 (estimation methodology)"
+    },
+    {
+        "id": "PARC-EST-002",
+        "parc_section": "5.1.4.1",
+        "requirement_text": "Cut-off grade parameters must be justified based on economic analysis, metallurgical recovery, mining costs, and processing costs with sensitivity analysis.",
+        "requirement_type": "numeric_validation",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "numeric extraction for cut-off grades + economic justification + cost parameter validation + sensitivity analysis presence",
+        "example_pass": "Cut-off grade 0.5 g/t Au justified by: $1800/oz gold price, $25/t mining cost, $45/t processing cost, 90% recovery; sensitivity analysis shows 0.4-0.6 g/t range.",
+        "example_fail": "Cut-off grade stated without economic justification or cost parameters, or no sensitivity analysis provided.",
+        "tags": [
+            "CutOffGrade",
+            "EconomicAnalysis",
+            "MiningCosts",
+            "ProcessingCosts",
+            "Sensitivity"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.4.1 (cut-off grade requirements)"
+    },
+    {
+        "id": "PARC-EST-003",
+        "parc_section": "5.1.4.1",
+        "requirement_text": "Bulk density determinations must be described with sufficient sample numbers, measurement methods, and correlation to rock types and alteration zones.",
+        "requirement_type": "content_metadata",
+        "criticality": "major",
+        "weight": 7,
+        "validation_method": "numeric extraction for sample numbers + bulk density methods + rock type correlation + statistical analysis",
+        "example_pass": "Bulk density from 247 core samples by water immersion: fresh granite 2.67 g/cm³, altered granite 2.51 g/cm³, applied by alteration zone.",
+        "example_fail": "Bulk density values used without describing measurement method, sample numbers, or relationship to geology.",
+        "tags": [
+            "BulkDensity",
+            "SampleNumbers",
+            "MeasurementMethod",
+            "RockTypes"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.4.1 and Table C1"
+    },
+    {
+        "id": "PARC-META-001",
+        "parc_section": "5.2 / 5.3",
+        "requirement_text": "For metallic minerals, metallurgical factors must be considered including recovery rates, concentrate grades, processing methods, and by-product credits where applicable.",
+        "requirement_type": "content_conditional",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "conditional check: if metallic minerals, require metallurgical factors + recovery data + processing method description",
+        "example_pass": "Metallurgical factors: 92% Au recovery by CIL, concentrate grade 45 g/t, silver by-product credit $5/oz; processing method validated by pilot plant.",
+        "example_fail": "Metallic mineral project without metallurgical recovery factors or processing method consideration.",
+        "tags": [
+            "Metallurgy",
+            "Recovery",
+            "Processing",
+            "ByProducts",
+            "MetallicMinerals"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.2 and 5.3 (metallic minerals requirements)"
+    },
+    {
+        "id": "PARC-DEV-001",
+        "parc_section": "5.3",
+        "requirement_text": "For development minerals, quality specifications must meet end-use requirements with appropriate testing, market analysis, and product specifications.",
+        "requirement_type": "content_conditional",
+        "criticality": "major",
+        "weight": 7,
+        "validation_method": "conditional check: if development minerals, require quality specs + end-use testing + market analysis",
+        "example_pass": "Development mineral quality: limestone CaO 52%, MgO 1.2%, meets cement industry specifications; market analysis confirms local demand 500,000 tpa.",
+        "example_fail": "Development mineral project without quality specifications or market analysis for intended end-use.",
+        "tags": [
+            "DevelopmentMinerals",
+            "QualitySpecs",
+            "EndUse",
+            "MarketAnalysis"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.3 (development minerals)"
+    },
+    {
+        "id": "PARC-IND-001",
+        "parc_section": "5.4",
+        "requirement_text": "Industrial minerals must include detailed quality parameters, beneficiation requirements, product specifications, and market applications with test work results.",
+        "requirement_type": "content_conditional",
+        "criticality": "major",
+        "weight": 7,
+        "validation_method": "conditional check: if industrial minerals, require quality parameters + beneficiation testing + product specs + market applications",
+        "example_pass": "Industrial mineral quality: kaolin brightness 85%, particle size d50=2.5μm, beneficiation by flotation achieves 92% brightness for paper coating applications.",
+        "example_fail": "Industrial mineral project without detailed quality parameters or beneficiation test work results.",
+        "tags": [
+            "IndustrialMinerals",
+            "QualityParameters",
+            "Beneficiation",
+            "ProductSpecs"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.4 (industrial minerals)"
+    },
+    {
+        "id": "PARC-CONST-001",
+        "parc_section": "5.5 / Appendix M",
+        "requirement_text": "Construction raw materials must apply six Attenuation Factors (Joint-fissures, Karstic, Weathering, Mining, Quality, Joint Factors) for block size and recovery assessment.",
+        "requirement_type": "content_specialized",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "presence check for six attenuation factors + block size calculations + recovery factors + reference to Appendix M",
+        "example_pass": "Construction materials: Joint Factor 0.85, Weathering Factor 0.90, Quality Factor 0.95; final recovery 73% with average block size 2.5m³ (see Appendix M).",
+        "example_fail": "Construction raw materials without attenuation factor assessment or block size/recovery calculations.",
+        "tags": [
+            "ConstructionMaterials",
+            "AttenuationFactors",
+            "BlockSize",
+            "Recovery",
+            "AppendixM"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.5 and Appendix M (attenuation factors)"
+    },
+    {
+        "id": "PARC-DATE-001",
+        "parc_section": "5.1.5(d) / 5.1.5(e)",
+        "requirement_text": "Effective date of resource estimate must be stated along with who prepared it (Competent Person) and any material changes since previous estimates.",
+        "requirement_type": "metadata_presence",
+        "criticality": "major",
+        "weight": 6,
+        "validation_method": "date extraction + CP name validation + change description (if applicable)",
+        "example_pass": "Resource estimate effective date: 31 December 2023; prepared by Dr. Jane Smith (Competent Person); 15% increase from 2022 estimate due to additional drilling.",
+        "example_fail": "Resource estimate without effective date, preparing Competent Person identification, or explanation of changes.",
+        "tags": [
+            "EffectiveDate",
+            "CompetentPerson",
+            "MaterialChanges",
+            "Metadata"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.5 items (d) and (e)"
+    },
+    {
+        "id": "PARC-CONF-001",
+        "parc_section": "5.1.4 / Table 3",
+        "requirement_text": "Level of confidence in resource estimate must be clearly stated and supported by appropriate supporting explanation from Table 3 classification definitions.",
+        "requirement_type": "content_validation",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "confidence level statement + cross-reference to Table 3 definitions + supporting explanation validation",
+        "example_pass": "High confidence level (G1) supported by: high density drilling, geological continuity confirmed, and systematic sampling as per Table 3 definition.",
+        "example_fail": "Confidence level claimed without supporting explanation or reference to Table 3 classification criteria.",
+        "tags": [
+            "ConfidenceLevel",
+            "Table3",
+            "SupportingExplanation",
+            "Classification"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.4 and Table 3 (confidence level definitions)"
+    }
+]

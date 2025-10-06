@@ -1,0 +1,324 @@
+[
+    {
+        "id": "PARC-ESG-001",
+        "parc_section": "7.2 / Appendix X Item 2.1",
+        "requirement_text": "Environmental and Social Impact Assessment (ESIA) must comprehensively assess potential impacts including ecosystems, biodiversity, climate change, health, safety, human rights, and cultural heritage.",
+        "requirement_type": "content_comprehensive",
+        "criticality": "critical",
+        "weight": 12,
+        "validation_method": "ESIA completeness check + impact categories coverage + assessment methodology validation + comprehensive scope verification",
+        "example_pass": "ESIA covers: ecosystem impacts, biodiversity assessment, climate change effects, health/safety analysis, human rights evaluation, cultural heritage survey, and gender equality considerations.",
+        "example_fail": "ESIA missing key impact categories or incomplete assessment of environmental, social, health, or cultural heritage factors.",
+        "tags": [
+            "ESIA",
+            "Environmental",
+            "Social",
+            "Biodiversity",
+            "ClimateChange",
+            "HumanRights"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.2 and Appendix X Item 2.1 - ESIA requirements"
+    },
+    {
+        "id": "PARC-ESG-002",
+        "parc_section": "7.2 / Appendix X Item 2.2",
+        "requirement_text": "ESIA methods and criteria must follow best practice guidance, comply with applicable standards and regulations, identify and mitigate risks, evaluate alternatives, and consult stakeholders.",
+        "requirement_type": "content_validation",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "methodology validation + standards compliance check + risk identification + alternatives evaluation + stakeholder consultation evidence",
+        "example_pass": "ESIA methodology follows IFC Performance Standards, complies with national EIA regulations, includes risk matrix, evaluates 3 alternatives, documents stakeholder consultation.",
+        "example_fail": "ESIA without established methodology, standards compliance, risk identification, alternatives evaluation, or stakeholder consultation.",
+        "tags": [
+            "ESIA",
+            "Methodology",
+            "Standards",
+            "RiskMitigation",
+            "Alternatives",
+            "Consultation"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.2 and Appendix X Item 2.2 - ESIA methods"
+    },
+    {
+        "id": "PARC-ESG-003",
+        "parc_section": "7.2 / Appendix X Item 2.3",
+        "requirement_text": "ESIA results must include significant impacts and mitigation measures in clear, accurate, reliable manner with non-technical summary for local stakeholders.",
+        "requirement_type": "reporting_format",
+        "criticality": "major",
+        "weight": 9,
+        "validation_method": "ESIA results validation + mitigation measures specification + clarity assessment + non-technical summary presence",
+        "example_pass": "ESIA results table shows significant impacts, specific mitigation measures, monitoring requirements, and includes plain-language summary for community understanding.",
+        "example_fail": "ESIA results unclear, missing mitigation measures, or no non-technical summary provided for local stakeholders.",
+        "tags": [
+            "ESIA",
+            "Results",
+            "MitigationMeasures",
+            "NonTechnicalSummary",
+            "Stakeholders"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.2 and Appendix X Item 2.3 - ESIA results"
+    },
+    {
+        "id": "PARC-ESG-004",
+        "parc_section": "7.2 / Appendix X Item 2.4",
+        "requirement_text": "ESIA certification from independent qualified entity verifying AMREC requirements compliance must be obtained where applicable, with certification process details.",
+        "requirement_type": "validation_crosscheck",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "certification document verification + certifying entity qualification + independence validation + AMREC compliance verification",
+        "example_pass": "ESIA certified by independent environmental consultant (qualifications: MSc Environmental Science, 15 years experience) confirming AMREC compliance.",
+        "example_fail": "No ESIA certification where required, or certifying entity not independent/qualified, or AMREC compliance not verified.",
+        "tags": [
+            "ESIA",
+            "Certification",
+            "Independence",
+            "AMREC",
+            "Compliance"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.2 and Appendix X Item 2.4 - ESIA certification"
+    },
+    {
+        "id": "PARC-ESG-005",
+        "parc_section": "7.2 / Appendix X Item 2.5",
+        "requirement_text": "ESIA must be updated periodically or when project scope changes may affect environmental/social impacts or require new mitigation measures.",
+        "requirement_type": "content_conditional",
+        "criticality": "major",
+        "weight": 7,
+        "validation_method": "ESIA update schedule + scope change triggers + impact reassessment + mitigation measure updates",
+        "example_pass": "ESIA updated annually and when scope changed (processing capacity increased 30%); new noise impact assessment added with additional mitigation measures.",
+        "example_fail": "No ESIA updates despite project scope changes or periodic review requirements, or outdated environmental assessments.",
+        "tags": [
+            "ESIA",
+            "Updates",
+            "ScopeChanges",
+            "PeriodicReview",
+            "ImpactReassessment"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.2 and Appendix X Item 2.5 - ESIA updates"
+    },
+    {
+        "id": "PARC-ESG-006",
+        "parc_section": "7.3 / Appendix X Item 3.1",
+        "requirement_text": "Environmental and social compliance must be demonstrated with applicable standards and regulations, AMREC requirements, and corrective actions for non-compliance.",
+        "requirement_type": "content_evidence",
+        "criticality": "critical",
+        "weight": 11,
+        "validation_method": "compliance checklist + standards verification + corrective actions documentation + compliance indicators tracking",
+        "example_pass": "Environmental compliance: meets national air quality standards, AMREC ESG requirements, water discharge permits; corrective actions implemented for 2 minor violations.",
+        "example_fail": "No compliance demonstration, missing corrective actions for violations, or unclear compliance status with applicable standards.",
+        "tags": [
+            "Compliance",
+            "Standards",
+            "AMREC",
+            "CorrectiveActions",
+            "Violations"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.3 and Appendix X Item 3.1 - compliance"
+    },
+    {
+        "id": "PARC-ESG-007",
+        "parc_section": "7.3 / Appendix X Item 3.2",
+        "requirement_text": "Environmental and social sustainability practices must include waste reduction, resource efficiency, energy performance, renewable energy, carbon neutrality, and circular economy support.",
+        "requirement_type": "content_detailed",
+        "criticality": "major",
+        "weight": 9,
+        "validation_method": "sustainability practices checklist + performance indicators + renewable energy share + waste reduction measures + circular economy initiatives",
+        "example_pass": "Sustainability: 25% waste reduction, 15% renewable energy, carbon offset program, water recycling 60%, tailings for construction materials (circular economy).",
+        "example_fail": "No sustainability practices described, missing waste reduction/energy efficiency measures, or no renewable energy/circular economy initiatives.",
+        "tags": [
+            "Sustainability",
+            "WasteReduction",
+            "RenewableEnergy",
+            "CarbonNeutrality",
+            "CircularEconomy"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.3 and Appendix X Item 3.2 - sustainability"
+    },
+    {
+        "id": "PARC-ESG-008",
+        "parc_section": "7.3 / Appendix X Item 3.3",
+        "requirement_text": "Environmental and social protection measures must preserve biodiversity, natural habitats, and ecosystem services with restoration or compensation actions for adverse impacts.",
+        "requirement_type": "content_evidence",
+        "criticality": "major",
+        "weight": 9,
+        "validation_method": "biodiversity protection measures + habitat preservation + ecosystem services + restoration/compensation actions + impact mitigation",
+        "example_pass": "Protection measures: 500 ha biodiversity offset, wetland restoration, endangered species relocation program, ecosystem services valuation $2M annually.",
+        "example_fail": "No biodiversity protection measures, missing habitat preservation, or no restoration/compensation for adverse environmental impacts.",
+        "tags": [
+            "Biodiversity",
+            "HabitatPreservation",
+            "EcosystemServices",
+            "Restoration",
+            "Compensation"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.3 and Appendix X Item 3.3 - environmental protection"
+    },
+    {
+        "id": "PARC-ESG-009",
+        "parc_section": "7.4 / Appendix X Item 4.1",
+        "requirement_text": "Stakeholder engagement must involve all relevant parties throughout project lifecycle with identification, communication methods, issues raised, responses, and feedback mechanisms.",
+        "requirement_type": "content_comprehensive",
+        "criticality": "critical",
+        "weight": 11,
+        "validation_method": "stakeholder identification + engagement methods + issues documentation + response tracking + feedback mechanisms",
+        "example_pass": "Stakeholder engagement: 15 community groups identified, monthly meetings, 127 issues raised, response register maintained, grievance mechanism operational.",
+        "example_fail": "Incomplete stakeholder identification, missing engagement methods, no issues tracking, or absent feedback mechanisms.",
+        "tags": [
+            "StakeholderEngagement",
+            "Community",
+            "Communication",
+            "Issues",
+            "Feedback"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.4 and Appendix X Item 4.1 - stakeholder engagement"
+    },
+    {
+        "id": "PARC-ESG-010",
+        "parc_section": "7.4 / Appendix X Item 4.2",
+        "requirement_text": "Corporate responsibility policies must address stakeholder management, health and safety, fair trade, local benefit sharing, gender equality, and African knowledge preservation.",
+        "requirement_type": "content_policy",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "corporate policies validation + stakeholder management + health/safety + fair trade + gender equality + knowledge preservation",
+        "example_pass": "Corporate policies: stakeholder management framework, zero-harm safety policy, fair trade certification, 40% local employment, gender equality program.",
+        "example_fail": "Missing corporate responsibility policies, inadequate stakeholder management, or no policies addressing gender equality/local knowledge preservation.",
+        "tags": [
+            "CorporateResponsibility",
+            "HealthSafety",
+            "FairTrade",
+            "GenderEquality",
+            "LocalKnowledge"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.4 and Appendix X Item 4.2 - corporate responsibility"
+    },
+    {
+        "id": "PARC-ESG-011",
+        "parc_section": "7.4 / Appendix X Item 4.3",
+        "requirement_text": "Local benefit sharing must provide tangible benefits including job opportunities, infrastructure development, revenue sharing, capacity building, and community empowerment.",
+        "requirement_type": "content_evidence",
+        "criticality": "major",
+        "weight": 10,
+        "validation_method": "local benefits documentation + employment rates + infrastructure development + revenue sharing + capacity building programs",
+        "example_pass": "Local benefits: 65% local employment, school and clinic built, 3% revenue to community development fund, skills training for 200 residents.",
+        "example_fail": "No tangible local benefits demonstrated, missing employment opportunities, infrastructure development, or community capacity building.",
+        "tags": [
+            "LocalBenefits",
+            "Employment",
+            "Infrastructure",
+            "RevenueSharing",
+            "CapacityBuilding"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.4 and Appendix X Item 4.3 - local benefit sharing"
+    },
+    {
+        "id": "PARC-ESG-012",
+        "parc_section": "7.4 / Appendix X Item 4.4",
+        "requirement_text": "Human rights must be respected including labour rights, land rights, indigenous rights, women's rights, children's rights with remediation for violations.",
+        "requirement_type": "content_comprehensive",
+        "criticality": "critical",
+        "weight": 11,
+        "validation_method": "human rights assessment + labour rights + land rights + indigenous rights + gender rights + children's rights + remediation mechanisms",
+        "example_pass": "Human rights: labour standards compliance, land compensation agreements, indigenous consultation protocol, women's participation 30%, child labour prohibition.",
+        "example_fail": "No human rights assessment, missing labour/land rights consideration, or no remediation mechanisms for human rights violations.",
+        "tags": [
+            "HumanRights",
+            "LabourRights",
+            "LandRights",
+            "IndigenousRights",
+            "WomensRights"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.4 and Appendix X Item 4.4 - human rights"
+    },
+    {
+        "id": "PARC-ESG-013",
+        "parc_section": "7.6 / Appendix X Item 6.1",
+        "requirement_text": "Environmental and social performance monitoring system must be established with objectives, scope, methods, data sources, frequency, and verification/validation actions.",
+        "requirement_type": "content_systematic",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "monitoring system specification + objectives definition + methodology + data sources + frequency + verification procedures",
+        "example_pass": "ESG monitoring system: quarterly environmental audits, monthly community surveys, annual biodiversity assessments, independent verification by certified auditors.",
+        "example_fail": "No systematic ESG monitoring, missing objectives/methodology, inadequate data sources, or no independent verification procedures.",
+        "tags": [
+            "ESGMonitoring",
+            "PerformanceSystem",
+            "Verification",
+            "DataSources",
+            "Methodology"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.6 and Appendix X Item 6.1 - monitoring system"
+    },
+    {
+        "id": "PARC-ESG-014",
+        "parc_section": "7.6 / Appendix X Item 6.2",
+        "requirement_text": "Environmental and social performance strategy must improve AMREC compliance with goals, actions, resources, timelines, indicators, and effectiveness review.",
+        "requirement_type": "content_strategic",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "performance strategy validation + AMREC compliance improvement + goals/actions + resources/timelines + indicators + effectiveness review",
+        "example_pass": "ESG strategy: improve AMREC compliance to 95%, actions include training programs, $500K annual budget, quarterly reviews, KPI dashboard.",
+        "example_fail": "No ESG performance strategy, missing AMREC compliance improvement goals, or no effectiveness review mechanism.",
+        "tags": [
+            "ESGStrategy",
+            "AMREC",
+            "ComplianceImprovement",
+            "Goals",
+            "EffectivenessReview"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.6 and Appendix X Item 6.2 - performance strategy"
+    },
+    {
+        "id": "PARC-ESG-015",
+        "parc_section": "7.6 / Appendix X Item 6.3",
+        "requirement_text": "Environmental and social performance disclosure must be clear, accurate, consistent, reliable, comparable, and verifiable with appropriate format, content, and stakeholder communication.",
+        "requirement_type": "reporting_quality",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "disclosure quality assessment + clarity/accuracy + consistency + reliability + comparability + verification + stakeholder communication",
+        "example_pass": "ESG disclosure: annual sustainability report (GRI standards), quarterly community bulletins, online dashboard, third-party verification, stakeholder feedback incorporated.",
+        "example_fail": "Poor ESG disclosure quality, inconsistent reporting, not verifiable, or inadequate stakeholder communication of performance data.",
+        "tags": [
+            "ESGDisclosure",
+            "PerformanceReporting",
+            "Transparency",
+            "Verification",
+            "StakeholderCommunication"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.6 and Appendix X Item 6.3 - performance disclosure"
+    },
+    {
+        "id": "PARC-ESG-016",
+        "parc_section": "7.5",
+        "requirement_text": "Environmental and social innovation must explore sustainable solutions addressing Africa's challenges with new technologies, practices, partnerships, and scaling actions for replication.",
+        "requirement_type": "content_innovation",
+        "criticality": "minor",
+        "weight": 6,
+        "validation_method": "innovation initiatives + sustainable solutions + new technologies + partnerships + scaling/replication actions + Africa-specific challenges",
+        "example_pass": "ESG innovation: solar-powered mining equipment, local artisan partnerships, water purification technology, knowledge sharing with regional mining companies.",
+        "example_fail": "No environmental/social innovation initiatives, missing sustainable solutions, or no consideration of Africa-specific challenges and opportunities.",
+        "tags": [
+            "ESGInnovation",
+            "SustainableSolutions",
+            "NewTechnologies",
+            "Partnerships",
+            "AfricaChallenges"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 7.5 - ESG innovation requirements"
+    }
+]

@@ -1,0 +1,312 @@
+[
+    {
+        "id": "PARC-VIA-001",
+        "parc_section": "5.1.5 / 5.1.5(a)",
+        "requirement_text": "Viable Projects must be classified as E1F1G1 or E1F1G2 with demonstrated social, environmental, and economic viability supported by Pre-Feasibility or Feasibility level studies.",
+        "requirement_type": "validation_crosscheck",
+        "criticality": "critical",
+        "weight": 12,
+        "validation_method": "E1F1G classification validation + feasibility study verification + social/environmental/economic viability demonstration",
+        "example_pass": "Viable Project E1F1G1: socially, environmentally, and economically viable based on completed bankable feasibility study with positive NPV and community agreements.",
+        "example_fail": "Viable Project claimed without feasibility study or E1F1G classification, or missing social/environmental viability assessment.",
+        "tags": [
+            "ViableProject",
+            "E1F1G",
+            "FeasibilityStudy",
+            "Viability"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.5(a) - Viable Projects definition"
+    },
+    {
+        "id": "PARC-VIA-002",
+        "parc_section": "5.1.5(b)",
+        "requirement_text": "Viable Project Ore must account for dilution and mining losses during extraction, based on comprehensive studies incorporating all Controlling Factors.",
+        "requirement_type": "numeric_validation",
+        "criticality": "critical",
+        "weight": 11,
+        "validation_method": "dilution factor validation + mining loss calculations + controlling factors assessment + comprehensive study verification",
+        "example_pass": "Viable Project Ore: 4.2 Mt @ 1.6 g/t Au including 12% dilution and 8% mining losses; controlling factors include geotechnical, environmental, and economic parameters.",
+        "example_fail": "Viable Project tonnage reported without accounting for dilution, mining losses, or consideration of controlling factors.",
+        "tags": [
+            "ViableProjectOre",
+            "Dilution",
+            "MiningLosses",
+            "ControllingFactors"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.5(b) - Viable Project Ore definition"
+    },
+    {
+        "id": "PARC-VIA-003",
+        "parc_section": "5.1.5(c)",
+        "requirement_text": "Reference point for Viable Projects must be specified (typically where ore reaches processing plant) with clarification when reference point varies.",
+        "requirement_type": "metadata_presence",
+        "criticality": "major",
+        "weight": 7,
+        "validation_method": "reference point identification + clarification for variant reference points + processing plant or delivery point specification",
+        "example_pass": "Viable Project reference point: run-of-mine ore delivered to processing plant; saleable product reference point clarified for direct shipping ore.",
+        "example_fail": "Viable Project estimate without specified reference point or unclear where tonnage/grade measurements apply.",
+        "tags": [
+            "ReferencePoint",
+            "ProcessingPlant",
+            "DeliveryPoint"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.5(c) - reference point specification"
+    },
+    {
+        "id": "PARC-VIA-004",
+        "parc_section": "5.1.5(d)(i)",
+        "requirement_text": "E1F1G1 Viable Project Ore requires highest confidence in Controlling Factors with demonstrated geological consistency, grade continuity, and factor reliability.",
+        "requirement_type": "content_validation",
+        "criticality": "critical",
+        "weight": 11,
+        "validation_method": "controlling factor confidence assessment + geological consistency demonstration + grade continuity validation + reliability evidence",
+        "example_pass": "E1F1G1 classification supported by: detailed geotechnical studies, confirmed grade continuity over 500m strike, proven mining methods, and established market contracts.",
+        "example_fail": "E1F1G1 classification without demonstrating highest confidence in controlling factors or geological/grade continuity.",
+        "tags": [
+            "E1F1G1",
+            "ControllingFactors",
+            "GeologicalConsistency",
+            "GradeContinuity"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.5(d)(i) - E1F1G1 requirements"
+    },
+    {
+        "id": "PARC-VIA-005",
+        "parc_section": "5.1.5(d)(ii)",
+        "requirement_text": "E1F1G2 Viable Project Ore has lower confidence in Controlling Factors than E1F1G1, with assessment of factor reliability being pivotal for conversion from Mineral Resources.",
+        "requirement_type": "content_validation",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "controlling factor confidence assessment + reliability evaluation + conversion justification from mineral resources",
+        "example_pass": "E1F1G2 classification: confidence in controlling factors lower than E1F1G1 due to limited geotechnical data, but economic viability confirmed through conservative assumptions.",
+        "example_fail": "E1F1G2 classification without assessing controlling factor reliability or justifying conversion from mineral resources.",
+        "tags": [
+            "E1F1G2",
+            "ControllingFactors",
+            "Reliability",
+            "Conversion"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.5(d)(ii) - E1F1G2 requirements"
+    },
+    {
+        "id": "PARC-VIA-006",
+        "parc_section": "5.1.5(e)",
+        "requirement_text": "Public reporting of Viable Project Ore must specify E1F1G1 or E1F1G2 categories separately with tonnes and grades for each category reported individually.",
+        "requirement_type": "reporting_format",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "category separation validation + tonnage/grade reporting for each category + no combined reporting without breakdown",
+        "example_pass": "Viable Project Ore: E1F1G1: 2.8 Mt @ 1.9 g/t Au; E1F1G2: 1.4 Mt @ 1.7 g/t Au; Total: 4.2 Mt @ 1.8 g/t Au (categories reported separately).",
+        "example_fail": "Viable Project reported as combined tonnage without breaking down E1F1G1 and E1F1G2 categories separately.",
+        "tags": [
+            "Reporting",
+            "CategorySeparation",
+            "Tonnage",
+            "Grade"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.1.5(e) - reporting requirements"
+    },
+    {
+        "id": "PARC-FEAS-001",
+        "parc_section": "5.1.5 / 5.2",
+        "requirement_text": "Feasibility studies must demonstrate technical feasibility and economic viability including mine planning, processing design, infrastructure, and financial analysis.",
+        "requirement_type": "content_evidence",
+        "criticality": "critical",
+        "weight": 12,
+        "validation_method": "feasibility study completeness check + technical feasibility demonstration + economic viability proof + mine plan validation",
+        "example_pass": "Bankable feasibility study includes: detailed mine plan, processing plant design, infrastructure requirements, financial model showing 18% IRR at current prices.",
+        "example_fail": "Viable Project claimed without completed feasibility study or missing key components (mine plan, processing, infrastructure, economics).",
+        "tags": [
+            "FeasibilityStudy",
+            "TechnicalFeasibility",
+            "EconomicViability",
+            "MinePlan"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.1.5 and 5.2 - feasibility requirements"
+    },
+    {
+        "id": "PARC-CTRL-001",
+        "parc_section": "5.1.5(d) / 5.2",
+        "requirement_text": "Controlling Factors must be comprehensively assessed including social, environmental, legal, governmental, and market factors affecting project viability.",
+        "requirement_type": "content_comprehensive",
+        "criticality": "critical",
+        "weight": 11,
+        "validation_method": "controlling factors checklist + social/environmental assessment + legal/regulatory compliance + market analysis",
+        "example_pass": "Controlling factors assessed: environmental permits obtained, community agreements signed, mining rights secure, off-take contracts confirmed, geotechnical stability proven.",
+        "example_fail": "Viable Project without comprehensive controlling factors assessment or missing social/environmental/legal/market considerations.",
+        "tags": [
+            "ControllingFactors",
+            "Social",
+            "Environmental",
+            "Legal",
+            "Market"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.1.5(d) and 5.2 - controlling factors"
+    },
+    {
+        "id": "PARC-ECON-001",
+        "parc_section": "5.2 / 6.1",
+        "requirement_text": "Economic analysis must include NPV, IRR, payback period with sensitivity analysis on key parameters and demonstration of economic viability at time of reporting.",
+        "requirement_type": "numeric_validation",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "NPV/IRR calculation validation + payback period + sensitivity analysis presence + economic parameter verification",
+        "example_pass": "Economic analysis: NPV $45M (8% discount), IRR 22%, payback 3.2 years; sensitivity analysis shows viability at ±20% cost/price variations.",
+        "example_fail": "Viable Project without economic analysis or missing NPV/IRR calculations, or no sensitivity analysis on key parameters.",
+        "tags": [
+            "EconomicAnalysis",
+            "NPV",
+            "IRR",
+            "PaybackPeriod",
+            "SensitivityAnalysis"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.2 and 6.1 - economic analysis requirements"
+    },
+    {
+        "id": "PARC-MINE-001",
+        "parc_section": "5.1.5 / 5.2",
+        "requirement_text": "Mining method must be established and proven applicable with detailed mine design, production schedule, and demonstration of technical and economic extractability.",
+        "requirement_type": "content_detailed",
+        "criticality": "major",
+        "weight": 9,
+        "validation_method": "mining method specification + mine design validation + production schedule + extractability demonstration",
+        "example_pass": "Open pit mining method: detailed pit design with 45° wall angles, 5-year production schedule, proven extractability based on geotechnical studies and comparable operations.",
+        "example_fail": "Viable Project without established mining method or detailed mine design, or unproven extractability assumptions.",
+        "tags": [
+            "MiningMethod",
+            "MineDesign",
+            "ProductionSchedule",
+            "Extractability"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.1.5 and 5.2 - mining requirements"
+    },
+    {
+        "id": "PARC-PROC-001",
+        "parc_section": "5.2 / 5.3",
+        "requirement_text": "Processing route must be established with demonstrated metallurgical recovery, plant design, and proven technology applicable to the ore type.",
+        "requirement_type": "content_evidence",
+        "criticality": "major",
+        "weight": 9,
+        "validation_method": "processing route specification + metallurgical recovery validation + plant design + technology proof for ore type",
+        "example_pass": "Processing: gravity + flotation circuit, 91% Au recovery demonstrated by pilot plant, detailed plant design for 1.2 Mtpa throughput using proven technology.",
+        "example_fail": "Viable Project without established processing route or undemonstrated metallurgical recovery, or unproven technology for ore type.",
+        "tags": [
+            "ProcessingRoute",
+            "MetallurgicalRecovery",
+            "PlantDesign",
+            "ProvenTechnology"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.2 and 5.3 - processing requirements"
+    },
+    {
+        "id": "PARC-INFRA-001",
+        "parc_section": "5.2",
+        "requirement_text": "Infrastructure requirements must be defined including power, water, transport, accommodation, and their availability, cost, and development timeline.",
+        "requirement_type": "content_detailed",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "infrastructure requirements checklist + availability assessment + cost estimates + development timeline",
+        "example_pass": "Infrastructure: 15MW power from national grid, water supply from borehole (2ML/day capacity), sealed road access, accommodation village for 200 personnel.",
+        "example_fail": "Viable Project without defined infrastructure requirements or unclear availability, costs, and development timeline.",
+        "tags": [
+            "Infrastructure",
+            "Power",
+            "Water",
+            "Transport",
+            "Accommodation"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.2 - infrastructure requirements"
+    },
+    {
+        "id": "PARC-MARKET-001",
+        "parc_section": "5.2 / 6.2",
+        "requirement_text": "Market analysis must demonstrate product marketability including price assumptions, contracts, transport to market, and economic opportunities for local communities.",
+        "requirement_type": "content_evidence",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "market analysis validation + price assumption justification + contract evidence + transport logistics + local opportunities",
+        "example_pass": "Market analysis: gold price $1850/oz (5-year average), off-take agreement with refinery, transport cost $50/oz, local employment 150 positions created.",
+        "example_fail": "Viable Project without market analysis or unjustified price assumptions, or missing consideration of local economic opportunities.",
+        "tags": [
+            "MarketAnalysis",
+            "PriceAssumptions",
+            "Contracts",
+            "Transport",
+            "LocalOpportunities"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.2 and 6.2 - market analysis"
+    },
+    {
+        "id": "PARC-LIFE-001",
+        "parc_section": "5.1.5 / 5.2",
+        "requirement_text": "Life of Mine plan must be established with production schedule, resource depletion timeline, closure planning, and post-mining land use considerations.",
+        "requirement_type": "content_comprehensive",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "life of mine plan validation + production schedule + depletion timeline + closure plan + post-mining land use",
+        "example_pass": "Life of Mine: 8-year operation, annual production 180koz Au, progressive rehabilitation, post-closure land use for agriculture with community agreement.",
+        "example_fail": "Viable Project without Life of Mine plan or missing closure planning and post-mining land use considerations.",
+        "tags": [
+            "LifeOfMine",
+            "ProductionSchedule",
+            "ResourceDepletion",
+            "ClosurePlanning",
+            "PostMining"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.1.5 and 5.2 - life of mine planning"
+    },
+    {
+        "id": "PARC-RISK-001",
+        "parc_section": "5.2",
+        "requirement_text": "Risk assessment must identify and quantify technical, economic, environmental, and social risks with mitigation measures and contingency planning.",
+        "requirement_type": "content_comprehensive",
+        "criticality": "major",
+        "weight": 9,
+        "validation_method": "risk identification + quantification + mitigation measures + contingency planning + risk register",
+        "example_pass": "Risk assessment: technical risks (geotechnical instability - mitigation by slope monitoring), economic risks (price volatility - hedging strategy), environmental compliance plan.",
+        "example_fail": "Viable Project without comprehensive risk assessment or missing mitigation measures for identified risks.",
+        "tags": [
+            "RiskAssessment",
+            "TechnicalRisks",
+            "EconomicRisks",
+            "EnvironmentalRisks",
+            "Mitigation"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 5.2 - risk assessment requirements"
+    },
+    {
+        "id": "PARC-CAP-001",
+        "parc_section": "5.2 / 6.1",
+        "requirement_text": "Capital and operating cost estimates must be detailed with appropriate accuracy level, cost breakdown, escalation factors, and contingency allowances.",
+        "requirement_type": "numeric_detailed",
+        "criticality": "major",
+        "weight": 9,
+        "validation_method": "cost estimate accuracy validation + detailed breakdown + escalation factors + contingency calculation + comparison basis",
+        "example_pass": "Capital costs $85M (±15% accuracy): mining equipment $35M, processing plant $40M, infrastructure $10M; operating costs $45/t ore with 15% contingency.",
+        "example_fail": "Viable Project with insufficient cost detail, inappropriate accuracy levels, or missing contingency allowances.",
+        "tags": [
+            "CapitalCosts",
+            "OperatingCosts",
+            "CostBreakdown",
+            "Contingency",
+            "Accuracy"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 5.2 and 6.1 - cost estimation"
+    }
+]

@@ -1,0 +1,292 @@
+[
+    {
+        "id": "PARC-SAMP-001",
+        "parc_section": "Table C1 / 3.3.1",
+        "requirement_text": "Nature and quality of sampling must be described, including drilling techniques, sample types, core recovery, and sample preparation procedures.",
+        "requirement_type": "content_detailed",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "nlp semantic check for sampling methodology terms + presence of drilling/core recovery data",
+        "example_pass": "Section describes 'Diamond drilling with HQ core, 95% recovery average; core photographed, logged, and split with diamond saw.'",
+        "example_fail": "Results presented with no description of how samples were collected or prepared.",
+        "tags": [
+            "Sampling",
+            "Methodology",
+            "CoreRecovery"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.3.1 and exploration requirements"
+    },
+    {
+        "id": "PARC-SAMP-002",
+        "parc_section": "Table C1 / 3.3.2",
+        "requirement_text": "Sample intervals and widths must be stated with appropriate justification for the sampling approach and representativeness.",
+        "requirement_type": "numeric_metadata",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "numeric extraction for intervals/widths + nlp check for sampling justification text",
+        "example_pass": "Samples collected at 1m intervals from mineralized zones; 2m intervals in waste rock; justified by geological continuity.",
+        "example_fail": "Sample intervals listed in tables without justification for chosen spacing or representativeness.",
+        "tags": [
+            "Sampling",
+            "Intervals",
+            "Justification"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.3.2"
+    },
+    {
+        "id": "PARC-SAMP-003",
+        "parc_section": "Table C1 / 3.3.3",
+        "requirement_text": "Sample compositing procedures must be described if applicable, including compositing lengths and weighting methods.",
+        "requirement_type": "content_conditional",
+        "criticality": "major",
+        "weight": 7,
+        "validation_method": "conditional check: if composites mentioned, require description of compositing methodology",
+        "example_pass": "Samples composited to 2m lengths using length-weighted averaging; composite intervals honor geological boundaries.",
+        "example_fail": "Composite grades reported without describing compositing methodology or length constraints.",
+        "tags": [
+            "Sampling",
+            "Compositing",
+            "Weighting"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.3.3"
+    },
+    {
+        "id": "PARC-SAMP-004",
+        "parc_section": "Table C1 / 3.4.1",
+        "requirement_text": "Chain of custody procedures must be documented from sample collection through to laboratory analysis, including sample security and tracking.",
+        "requirement_type": "content_evidence",
+        "criticality": "critical",
+        "weight": 9,
+        "validation_method": "nlp check for chain-of-custody keywords + presence of tracking/security procedures",
+        "example_pass": "Samples sealed in numbered bags, recorded in chain-of-custody forms, transported under security to accredited laboratory.",
+        "example_fail": "No mention of sample security, tracking numbers, or custody procedures between field and lab.",
+        "tags": [
+            "ChainOfCustody",
+            "Security",
+            "Tracking"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.4.1"
+    },
+    {
+        "id": "PARC-LAB-001",
+        "parc_section": "Table C1 / 3.4.2",
+        "requirement_text": "Laboratory name, location, accreditation status, and accreditation body must be stated for all analytical work.",
+        "requirement_type": "metadata_validation",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "regex extraction for lab name + accreditation details + optional cross-check with accreditation registries",
+        "example_pass": "Analyses by XYZ Laboratory, Johannesburg; ISO/IEC 17025 accredited by SANAS (accreditation #T12345).",
+        "example_fail": "Laboratory mentioned by name only without accreditation status or reference number.",
+        "tags": [
+            "Laboratory",
+            "Accreditation",
+            "ISO17025"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.4.2"
+    },
+    {
+        "id": "PARC-LAB-002",
+        "parc_section": "Table C1 / 3.4.3",
+        "requirement_text": "Analytical methods and detection limits must be specified for each element/compound analyzed, including sample preparation procedures.",
+        "requirement_type": "content_detailed",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "table detection for analytical methods + regex for detection limits (ppm, ppb, %) + sample prep keywords",
+        "example_pass": "Gold by fire assay with AAS finish (0.01 ppm detection limit); multi-element by ICP-MS after 4-acid digestion.",
+        "example_fail": "Analytical results presented without specifying methods, detection limits, or sample preparation.",
+        "tags": [
+            "Laboratory",
+            "Methods",
+            "DetectionLimits"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.4.3"
+    },
+    {
+        "id": "PARC-QAQC-001",
+        "parc_section": "Table C1 / 3.5.1",
+        "requirement_text": "Quality assurance procedures must be described, including insertion rates and results for duplicates, blanks, and certified reference materials (CRMs).",
+        "requirement_type": "content_evidence",
+        "criticality": "critical",
+        "weight": 12,
+        "validation_method": "nlp + table detection for QA procedures + numeric extraction for insertion rates + results summary",
+        "example_pass": "QA program: 5% duplicates, 3% blanks, 7% CRMs inserted; duplicate precision ±15%; blank contamination <0.005 ppm; CRM recovery 95-105%.",
+        "example_fail": "No QA/QC procedures described or QA samples mentioned without results or success criteria.",
+        "tags": [
+            "QAQC",
+            "Duplicates",
+            "Blanks",
+            "CRM"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.5.1"
+    },
+    {
+        "id": "PARC-QAQC-002",
+        "parc_section": "Table C1 / 3.5.2",
+        "requirement_text": "Quality control results must be evaluated and demonstrate acceptable precision, accuracy, and contamination levels with clear acceptance criteria.",
+        "requirement_type": "numeric_validation",
+        "criticality": "critical",
+        "weight": 11,
+        "validation_method": "numeric extraction for precision/accuracy values + comparison against stated acceptance criteria + pass/fail assessment",
+        "example_pass": "Duplicate precision: 12% (acceptable <15%); CRM accuracy: 98% recovery (acceptable 95-105%); blanks all <0.01 ppm (acceptable <0.02 ppm).",
+        "example_fail": "QC results listed without acceptance criteria or evaluation of whether results meet quality standards.",
+        "tags": [
+            "QAQC",
+            "Precision",
+            "Accuracy",
+            "Criteria"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.5.2"
+    },
+    {
+        "id": "PARC-QAQC-003",
+        "parc_section": "Table C1 / 3.5.3",
+        "requirement_text": "Actions taken when QC results fail acceptance criteria must be documented, including re-analysis, batch rejection, or data flagging procedures.",
+        "requirement_type": "content_conditional",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "conditional check: if QC failures mentioned, require description of corrective actions taken",
+        "example_pass": "Three CRM failures detected; affected batches re-analyzed; original results flagged and excluded from resource estimation.",
+        "example_fail": "QC failures mentioned but no corrective actions described or unclear what data was affected.",
+        "tags": [
+            "QAQC",
+            "CorrectiveActions",
+            "DataIntegrity"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.5.3"
+    },
+    {
+        "id": "PARC-DATA-001",
+        "parc_section": "Table C1 / 3.6.1",
+        "requirement_text": "Data verification procedures must be described, including database validation, data entry checks, and geological validation of assay results.",
+        "requirement_type": "content_detailed",
+        "criticality": "major",
+        "weight": 9,
+        "validation_method": "nlp check for data verification keywords + presence of database/validation procedures",
+        "example_pass": "Data validated through: electronic transfer checks, range validation, duplicate sample correlation, and geological reasonableness review.",
+        "example_fail": "No description of how data was validated or checked for errors before use in estimation.",
+        "tags": [
+            "DataValidation",
+            "Database",
+            "Verification"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.6.1"
+    },
+    {
+        "id": "PARC-DATA-002",
+        "parc_section": "Table C1 / 3.6.2",
+        "requirement_text": "Significant intersections must be reported with appropriate context including true width estimates and relationship to mineralization geometry.",
+        "requirement_type": "content_detailed",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "table detection for intersections + nlp check for true width calculations and geometry descriptions",
+        "example_pass": "Significant intersections include: 15m @ 2.3 g/t Au (estimated true width 12m based on 60° dip); intersection geometry shown on cross-sections.",
+        "example_fail": "Drill intersections listed without true width estimates or relationship to geological structure.",
+        "tags": [
+            "Intersections",
+            "TrueWidth",
+            "Geometry"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.6.2"
+    },
+    {
+        "id": "PARC-SURV-001",
+        "parc_section": "Table C1 / 3.7.1",
+        "requirement_text": "Drill hole survey procedures and accuracy must be stated, including survey method, frequency, and downhole survey tool specifications.",
+        "requirement_type": "content_metadata",
+        "criticality": "major",
+        "weight": 7,
+        "validation_method": "nlp extraction for survey methods + numeric extraction for survey frequencies and accuracy specifications",
+        "example_pass": "Downhole surveys by gyroscopic tool every 30m; accuracy ±0.5° azimuth, ±0.2° inclination; collar surveys by differential GPS (±1m accuracy).",
+        "example_fail": "Drill hole coordinates provided without describing survey methods, frequency, or accuracy.",
+        "tags": [
+            "Survey",
+            "Accuracy",
+            "GPS"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.7.1"
+    },
+    {
+        "id": "PARC-GEOL-001",
+        "parc_section": "Table C1 / 3.8.1",
+        "requirement_text": "Geological interpretation must be described with supporting data, including lithology logging, alteration, mineralization controls, and structural interpretation.",
+        "requirement_type": "content_detailed",
+        "criticality": "major",
+        "weight": 9,
+        "validation_method": "nlp check for geological interpretation keywords + presence of logging/structural data descriptions",
+        "example_pass": "Geological model based on: systematic lithology logging, alteration mapping, structural measurements, and grade continuity analysis; interpretations supported by cross-sections.",
+        "example_fail": "Geological setting described generally without specific logging procedures or interpretation methodology.",
+        "tags": [
+            "Geology",
+            "Interpretation",
+            "Logging"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.8.1"
+    },
+    {
+        "id": "PARC-STATS-001",
+        "parc_section": "Table C1 / 3.9.1",
+        "requirement_text": "Statistical evaluation of data must include grade distribution analysis, outlier treatment, and spatial continuity assessment where appropriate for resource estimation.",
+        "requirement_type": "content_conditional",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "conditional check: if resource estimation mentioned, require statistical analysis description + outlier treatment",
+        "example_pass": "Statistical analysis: grade distribution reviewed, top-cut applied at 95th percentile (15 g/t Au); spatial continuity demonstrated by variography.",
+        "example_fail": "Resource estimate presented without statistical evaluation of grade distribution or outlier treatment.",
+        "tags": [
+            "Statistics",
+            "GradeDistribution",
+            "Outliers"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.9.1"
+    },
+    {
+        "id": "PARC-BULK-001",
+        "parc_section": "Table C1 / 3.10.1",
+        "requirement_text": "Bulk density determinations must be described including measurement method, number of measurements, and relationship to rock types and alteration.",
+        "requirement_type": "content_metadata",
+        "criticality": "major",
+        "weight": 7,
+        "validation_method": "nlp check for bulk density methods + numeric extraction for number of measurements + rock type correlation",
+        "example_pass": "Bulk density by water immersion method on 156 core samples; average 2.68 g/cm³ for fresh granite, 2.45 g/cm³ for altered granite; applied by rock type.",
+        "example_fail": "Bulk density values applied without describing measurement method or sample size.",
+        "tags": [
+            "BulkDensity",
+            "Measurement",
+            "RockTypes"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.10.1"
+    },
+    {
+        "id": "PARC-META-001",
+        "parc_section": "Table C1 / 3.11.1",
+        "requirement_text": "Metallurgical testing must be described if conducted, including test types, sample representativeness, and key recovery/grade parameters relevant to project economics.",
+        "requirement_type": "content_conditional",
+        "criticality": "major",
+        "weight": 7,
+        "validation_method": "conditional check: if metallurgical data mentioned, require test descriptions + sample representativeness + recovery data",
+        "example_pass": "Metallurgical testing: flotation tests on 50 kg composite samples; gold recovery 92% to concentrate grading 45 g/t Au; representative of main ore types.",
+        "example_fail": "Recovery values quoted without describing test methods, sample sizes, or representativeness.",
+        "tags": [
+            "Metallurgy",
+            "Recovery",
+            "Testing"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf Table C1 section 3.11.1"
+    }
+]

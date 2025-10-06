@@ -1,0 +1,302 @@
+[
+    {
+        "id": "PARC-LEG-001",
+        "parc_section": "9.1",
+        "requirement_text": "Legal aspects and tenure must describe mineral rights holder, agreements, license numbers, and any material legal proceedings affecting the project.",
+        "requirement_type": "metadata_disclosure",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "legal disclosure checklist + tenure holder identification + license number validation + legal proceedings documentation",
+        "example_pass": "Legal tenure: Mining License ML-2023-045 held by ABC Mining Ltd, valid until 2028; joint venture agreement with XYZ Corp (70/30); no material legal proceedings.",
+        "example_fail": "Missing tenure holder information, license numbers not provided, or material legal proceedings not disclosed.",
+        "tags": [
+            "Legal",
+            "Tenure",
+            "LicenseNumbers",
+            "Agreements",
+            "LegalProceedings"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 9.1 - legal aspects and tenure"
+    },
+    {
+        "id": "PARC-LEG-002",
+        "parc_section": "9.2",
+        "requirement_text": "License and statutory ownership status must be current with expiry dates, renewal conditions, compliance status, and any restrictions or encumbrances.",
+        "requirement_type": "validation_crosscheck",
+        "criticality": "critical",
+        "weight": 11,
+        "validation_method": "license status verification + expiry date validation + compliance status check + restrictions/encumbrances documentation",
+        "example_pass": "License status: current and compliant; expires 15 March 2028; renewal conditions met; no restrictions except standard environmental bonds.",
+        "example_fail": "Expired licenses, non-compliance with statutory requirements, or undisclosed restrictions/encumbrances on mining rights.",
+        "tags": [
+            "License",
+            "OwnershipStatus",
+            "ExpiryDates",
+            "Compliance",
+            "Restrictions"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 9.2 - license and ownership status"
+    },
+    {
+        "id": "PARC-GOV-001",
+        "parc_section": "4.3.1",
+        "requirement_text": "Governance structure must be disclosed including board composition, management structure, decision-making processes, and oversight responsibilities.",
+        "requirement_type": "content_governance",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "governance structure disclosure + board composition + management hierarchy + decision-making process + oversight mechanisms",
+        "example_pass": "Governance: 7-member board (3 independent), CEO reporting structure, technical committee oversight, quarterly board reviews of project progress.",
+        "example_fail": "Inadequate governance disclosure, unclear management structure, or missing oversight responsibilities definition.",
+        "tags": [
+            "Governance",
+            "BoardComposition",
+            "Management",
+            "DecisionMaking",
+            "Oversight"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 4.3.1 - governance requirements"
+    },
+    {
+        "id": "PARC-GOV-002",
+        "parc_section": "4.3.2",
+        "requirement_text": "Regulatory compliance must demonstrate adherence to all applicable laws, regulations, standards, and reporting requirements with evidence of compliance monitoring.",
+        "requirement_type": "content_evidence",
+        "criticality": "critical",
+        "weight": 11,
+        "validation_method": "regulatory compliance checklist + applicable laws identification + compliance evidence + monitoring systems + reporting requirements",
+        "example_pass": "Regulatory compliance: mining law compliance verified, environmental permits current, tax obligations up to date, annual compliance audits conducted.",
+        "example_fail": "Non-compliance with applicable regulations, missing compliance evidence, or inadequate compliance monitoring systems.",
+        "tags": [
+            "RegulatoryCompliance",
+            "Laws",
+            "Permits",
+            "ComplianceMonitoring",
+            "ReportingRequirements"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 4.3.2 - regulatory compliance"
+    },
+    {
+        "id": "PARC-DISC-001",
+        "parc_section": "4.2",
+        "requirement_text": "Material information disclosure must include all information that could influence investment decisions with balanced presentation of positive and negative aspects.",
+        "requirement_type": "content_balanced",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "materiality assessment + information completeness + balanced presentation + positive/negative aspects + influence on investment decisions",
+        "example_pass": "Material disclosure: project economics positive (NPV $45M) but geological uncertainty in southern extension; permitting delays possible (6-month risk).",
+        "example_fail": "Incomplete material information, biased presentation favoring only positive aspects, or omission of material risks and uncertainties.",
+        "tags": [
+            "MaterialDisclosure",
+            "InvestmentDecisions",
+            "BalancedPresentation",
+            "Risks",
+            "Uncertainties"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 4.2 - disclosure requirements"
+    },
+    {
+        "id": "PARC-DISC-002",
+        "parc_section": "4.2",
+        "requirement_text": "Competent Person independence must be disclosed including any relationships with the reporting entity that could affect objectivity or create conflicts of interest.",
+        "requirement_type": "disclosure_independence",
+        "criticality": "critical",
+        "weight": 9,
+        "validation_method": "independence declaration + relationship disclosure + conflict of interest assessment + objectivity confirmation",
+        "example_pass": "CP independence: Dr. Smith employed as consultant, no financial interest in project, independent technical review, no conflicts of interest declared.",
+        "example_fail": "CP independence not disclosed, undisclosed relationships with reporting entity, or potential conflicts of interest not addressed.",
+        "tags": [
+            "CPIndependence",
+            "Relationships",
+            "ConflictOfInterest",
+            "Objectivity",
+            "Independence"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 4.2 and CP independence requirements"
+    },
+    {
+        "id": "PARC-CONT-001",
+        "parc_section": "4.2",
+        "requirement_text": "Material contracts and agreements must be disclosed including joint ventures, off-take agreements, financing arrangements, and their material terms.",
+        "requirement_type": "content_disclosure",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "material contracts identification + agreement disclosure + material terms + joint ventures + off-take/financing details",
+        "example_pass": "Material contracts: JV agreement (ABC 51%, XYZ 49%), off-take contract 80% production at LME-10%, $50M debt financing at 6% interest.",
+        "example_fail": "Material contracts not disclosed, missing agreement terms, or inadequate disclosure of joint venture/financing arrangements.",
+        "tags": [
+            "MaterialContracts",
+            "JointVentures",
+            "OffTakeAgreements",
+            "Financing",
+            "MaterialTerms"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 4.2 - material contracts disclosure"
+    },
+    {
+        "id": "PARC-ENV-001",
+        "parc_section": "4.3.2 / 9.1",
+        "requirement_text": "Environmental permits and approvals must be current and valid with compliance status, conditions, and any enforcement actions or violations disclosed.",
+        "requirement_type": "validation_crosscheck",
+        "criticality": "critical",
+        "weight": 10,
+        "validation_method": "environmental permits validation + compliance status + permit conditions + enforcement actions + violations disclosure",
+        "example_pass": "Environmental approvals: EIA approved (valid 5 years), water use permit current, waste management license valid; one minor violation rectified in 2023.",
+        "example_fail": "Missing environmental permits, non-compliance with permit conditions, or undisclosed enforcement actions/violations.",
+        "tags": [
+            "EnvironmentalPermits",
+            "Compliance",
+            "PermitConditions",
+            "Enforcement",
+            "Violations"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf sections 4.3.2 and 9.1 - environmental permits"
+    },
+    {
+        "id": "PARC-TAX-001",
+        "parc_section": "4.3.2",
+        "requirement_text": "Tax compliance and obligations must be current including corporate tax, royalties, withholding taxes, and any disputes or assessments with tax authorities.",
+        "requirement_type": "content_financial",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "tax compliance verification + tax obligations + corporate tax + royalties + disputes/assessments + tax authority status",
+        "example_pass": "Tax compliance: corporate tax current, 5% royalty payments up to date, withholding tax compliant; no disputes with tax authorities.",
+        "example_fail": "Tax non-compliance, outstanding tax obligations, or undisclosed disputes/assessments with tax authorities.",
+        "tags": [
+            "TaxCompliance",
+            "CorporateTax",
+            "Royalties",
+            "WithholdingTax",
+            "TaxDisputes"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 4.3.2 - tax compliance"
+    },
+    {
+        "id": "PARC-COMM-001",
+        "parc_section": "9.1",
+        "requirement_text": "Community agreements and local content requirements must be disclosed including benefit sharing arrangements, employment targets, and local procurement commitments.",
+        "requirement_type": "content_disclosure",
+        "criticality": "major",
+        "weight": 9,
+        "validation_method": "community agreements + local content requirements + benefit sharing + employment targets + procurement commitments",
+        "example_pass": "Community agreements: benefit sharing 3% revenue, 60% local employment target, 40% local procurement commitment, skills development fund established.",
+        "example_fail": "Community agreements not disclosed, missing local content requirements, or inadequate benefit sharing arrangements.",
+        "tags": [
+            "CommunityAgreements",
+            "LocalContent",
+            "BenefitSharing",
+            "EmploymentTargets",
+            "Procurement"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 9.1 - community agreements"
+    },
+    {
+        "id": "PARC-INS-001",
+        "parc_section": "4.3.2",
+        "requirement_text": "Insurance coverage must be adequate for project risks including public liability, environmental liability, political risk, and key person insurance where applicable.",
+        "requirement_type": "content_risk",
+        "criticality": "major",
+        "weight": 7,
+        "validation_method": "insurance coverage assessment + risk adequacy + public liability + environmental liability + political risk + key person coverage",
+        "example_pass": "Insurance: $50M public liability, $25M environmental liability, political risk coverage $100M, key person insurance for CEO/technical director.",
+        "example_fail": "Inadequate insurance coverage for project risks, missing environmental liability insurance, or no key person coverage.",
+        "tags": [
+            "Insurance",
+            "PublicLiability",
+            "EnvironmentalLiability",
+            "PoliticalRisk",
+            "KeyPerson"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 4.3.2 - insurance requirements"
+    },
+    {
+        "id": "PARC-AUD-001",
+        "parc_section": "4.3.1",
+        "requirement_text": "Audit and assurance processes must be established including internal controls, external audits, technical reviews, and independent verification of key information.",
+        "requirement_type": "content_systematic",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "audit processes + internal controls + external audits + technical reviews + independent verification + key information validation",
+        "example_pass": "Audit processes: internal controls framework, annual external financial audit, independent technical review of resource estimates, quarterly compliance audits.",
+        "example_fail": "No audit/assurance processes, missing internal controls, or no independent verification of key technical/financial information.",
+        "tags": [
+            "Audit",
+            "InternalControls",
+            "ExternalAudits",
+            "TechnicalReviews",
+            "IndependentVerification"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 4.3.1 - audit and assurance"
+    },
+    {
+        "id": "PARC-RISK-001",
+        "parc_section": "4.3.2",
+        "requirement_text": "Risk management framework must identify, assess, and mitigate legal, regulatory, operational, financial, and reputational risks with monitoring and reporting.",
+        "requirement_type": "content_comprehensive",
+        "criticality": "major",
+        "weight": 9,
+        "validation_method": "risk management framework + risk identification + assessment + mitigation + legal/regulatory/operational/financial/reputational risks + monitoring",
+        "example_pass": "Risk management: comprehensive framework, risk register with 45 identified risks, mitigation strategies, monthly risk committee reviews, board reporting.",
+        "example_fail": "No risk management framework, incomplete risk identification, or missing mitigation strategies for key legal/regulatory/operational risks.",
+        "tags": [
+            "RiskManagement",
+            "RiskIdentification",
+            "RiskAssessment",
+            "Mitigation",
+            "RiskMonitoring"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 4.3.2 - risk management"
+    },
+    {
+        "id": "PARC-TRANS-001",
+        "parc_section": "4.2",
+        "requirement_text": "Transparency and accountability measures must ensure stakeholder access to information, regular reporting, grievance mechanisms, and public disclosure of material information.",
+        "requirement_type": "content_transparency",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "transparency measures + stakeholder access + regular reporting + grievance mechanisms + public disclosure + material information",
+        "example_pass": "Transparency: quarterly public reports, stakeholder information sessions, grievance mechanism with 48-hour response time, material information disclosed promptly.",
+        "example_fail": "Limited transparency, restricted stakeholder access to information, or no grievance mechanisms for stakeholder concerns.",
+        "tags": [
+            "Transparency",
+            "Accountability",
+            "StakeholderAccess",
+            "GrievanceMechanisms",
+            "PublicDisclosure"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 4.2 - transparency and accountability"
+    },
+    {
+        "id": "PARC-COMP-001",
+        "parc_section": "4.3.2",
+        "requirement_text": "Corporate governance compliance must meet applicable corporate law, securities regulations, stock exchange requirements, and international governance standards where listed.",
+        "requirement_type": "validation_crosscheck",
+        "criticality": "major",
+        "weight": 8,
+        "validation_method": "corporate governance compliance + corporate law + securities regulations + stock exchange requirements + international standards",
+        "example_pass": "Corporate compliance: meets Companies Act requirements, JSE listing rules compliant, King IV governance principles applied, SOX compliance (US listing).",
+        "example_fail": "Non-compliance with corporate law, securities regulations violations, or missing stock exchange/international governance requirements.",
+        "tags": [
+            "CorporateGovernance",
+            "CorporateLaw",
+            "SecuritiesRegulations",
+            "StockExchange",
+            "InternationalStandards"
+        ],
+        "parc_version": "2023",
+        "source_reference": "PARC.pdf section 4.3.2 - corporate governance compliance"
+    }
+]
