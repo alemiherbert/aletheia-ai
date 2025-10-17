@@ -6,7 +6,6 @@ import os
 import tempfile
 import json
 import logging
-from unittest.mock import Mock, patch, MagicMock
 from flask import Flask, current_app, request, g
 from flask_jwt_extended import create_access_token
 

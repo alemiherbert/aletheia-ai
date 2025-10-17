@@ -3,7 +3,6 @@ Tests for caching functionality.
 """
 import pytest
 import hashlib
-from unittest.mock import Mock, patch
 from app.utils.caching import (
     cache,
     generate_cache_key,
@@ -118,10 +117,7 @@ class TestCacheOperations:
         result = invalidate_cache()
         assert result == -1  # Indicates clear all
     
-    @patch('app.utils.caching.cache.cache._read_client')
-    def test_get_cache_stats_connected(self, mock_client):
         """Test getting cache stats when connected."""
-        mock_client.info.return_value = {
             'used_memory_human': '1.5M',
             'db0': {'keys': 42},
             'keyspace_hits': 100,

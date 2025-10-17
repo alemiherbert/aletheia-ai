@@ -3,7 +3,6 @@ Tests for circuit breaker implementation.
 """
 import pytest
 import time
-from unittest.mock import Mock
 from app.utils.circuit_breaker import (
     CircuitBreaker,
     CircuitState,

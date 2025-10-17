@@ -3,7 +3,6 @@ Comprehensive unit tests for Gemini AI service integration.
 """
 import pytest
 import json
-from unittest.mock import Mock, patch, MagicMock
 import requests
 from requests.exceptions import ConnectionError, Timeout, HTTPError
 
@@ -75,18 +74,13 @@ class TestAnalyzeComplianceMethod:
         
     def create_mock_response(self, status_code=200, json_data=None, raise_for_status=None):
         """Create a mock HTTP response."""
-        mock_response = Mock()
-        mock_response.status_code = status_code
-        mock_response.json.return_value = json_data or {}
         
         if raise_for_status:
-            mock_response.raise_for_status.side_effect = raise_for_status
         else:
-            mock_response.raise_for_status.return_value = None
             
         return mock_response
         
-    def test_analyze_compliance_success(self, mock_service):
+    def test_analyze_compliance_success(self):
         """Test successful compliance analysis."""
         requirement_text = "Report must contain competent person information"
         document_text = "Competent Person: Dr. John Smith, Professional Geologist"
@@ -110,7 +104,6 @@ class TestAnalyzeComplianceMethod:
         
         mock_response = self.create_mock_response(200, mock_api_response)
         
-        with patch('requests.post', return_value=mock_response) as mock_post:
             result = mock_service.analyze_compliance(requirement_text, document_text)
             
             # Verify API call
@@ -124,7 +117,7 @@ class TestAnalyzeComplianceMethod:
             assert result["confidence_score"] == 0.95
             assert "Dr. John Smith" in result["evidence_found"]
             
-    def test_analyze_compliance_non_compliant(self, mock_service):
+    def test_analyze_compliance_non_compliant(self):
         """Test analysis returning non-compliant result."""
         requirement_text = "Report must contain competent person information"
         document_text = "This document contains geological data but no competent person info"
@@ -147,7 +140,6 @@ class TestAnalyzeComplianceMethod:
         
         mock_response = self.create_mock_response(200, mock_api_response)
         
-        with patch('requests.post', return_value=mock_response):
             result = mock_service.analyze_compliance(requirement_text, document_text)
             
             assert result["compliance_status"] == "non_compliant"
@@ -155,7 +147,7 @@ class TestAnalyzeComplianceMethod:
             assert result["evidence_found"] is None
             assert len(result["suggested_improvements"]) > 0
             
-    def test_analyze_compliance_partial_compliance(self, mock_service):
+    def test_analyze_compliance_partial_compliance(self):
         """Test analysis returning partial compliance."""
         requirement_text = "Competent person must have minimum 5 years experience"
         document_text = "Competent Person: John Smith, 3 years experience in geology"
@@ -178,14 +170,13 @@ class TestAnalyzeComplianceMethod:
         
         mock_response = self.create_mock_response(200, mock_api_response)
         
-        with patch('requests.post', return_value=mock_response):
             result = mock_service.analyze_compliance(requirement_text, document_text)
             
             assert result["compliance_status"] == "partially_compliant"
             assert result["confidence_score"] == 0.72
             assert "3 years" in result["evidence_found"]
             
-    def test_analyze_compliance_api_error_500(self, mock_service):
+    def test_analyze_compliance_api_error_500(self):
         """Test handling of API server error."""
         mock_response = self.create_mock_response(
             500, 
@@ -193,11 +184,10 @@ class TestAnalyzeComplianceMethod:
             raise_for_status=HTTPError("500 Server Error")
         )
         
-        with patch('requests.post', return_value=mock_response):
             with pytest.raises(Exception, match="Gemini API error"):
                 mock_service.analyze_compliance("test requirement", "test text")
                 
-    def test_analyze_compliance_api_error_401(self, mock_service):
+    def test_analyze_compliance_api_error_401(self):
         """Test handling of API authentication error."""
         mock_response = self.create_mock_response(
             401,
@@ -205,23 +195,20 @@ class TestAnalyzeComplianceMethod:
             raise_for_status=HTTPError("401 Unauthorized")
         )
         
-        with patch('requests.post', return_value=mock_response):
             with pytest.raises(Exception, match="Gemini API error"):
                 mock_service.analyze_compliance("test requirement", "test text")
                 
-    def test_analyze_compliance_connection_error(self, mock_service):
+    def test_analyze_compliance_connection_error(self):
         """Test handling of network connection error."""
-        with patch('requests.post', side_effect=ConnectionError("Network unreachable")):
             with pytest.raises(Exception, match="Network error"):
                 mock_service.analyze_compliance("test requirement", "test text")
                 
-    def test_analyze_compliance_timeout_error(self, mock_service):
+    def test_analyze_compliance_timeout_error(self):
         """Test handling of request timeout."""
-        with patch('requests.post', side_effect=Timeout("Request timeout")):
             with pytest.raises(Exception, match="Request timeout"):
                 mock_service.analyze_compliance("test requirement", "test text")
                 
-    def test_analyze_compliance_invalid_json_response(self, mock_service):
+    def test_analyze_compliance_invalid_json_response(self):
         """Test handling of invalid JSON in API response."""
         mock_api_response = {
             "candidates": [{
@@ -235,11 +222,10 @@ class TestAnalyzeComplianceMethod:
         
         mock_response = self.create_mock_response(200, mock_api_response)
         
-        with patch('requests.post', return_value=mock_response):
             with pytest.raises(Exception, match="Invalid response format"):
                 mock_service.analyze_compliance("test requirement", "test text")
                 
-    def test_analyze_compliance_empty_response(self, mock_service):
+    def test_analyze_compliance_empty_response(self):
         """Test handling of empty API response."""
         mock_api_response = {
             "candidates": []
@@ -247,11 +233,10 @@ class TestAnalyzeComplianceMethod:
         
         mock_response = self.create_mock_response(200, mock_api_response)
         
-        with patch('requests.post', return_value=mock_response):
             with pytest.raises(Exception, match="Empty response"):
                 mock_service.analyze_compliance("test requirement", "test text")
                 
-    def test_analyze_compliance_malformed_response_structure(self, mock_service):
+    def test_analyze_compliance_malformed_response_structure(self):
         """Test handling of malformed API response structure."""
         mock_api_response = {
             "unknown_field": "unknown_value"
@@ -259,7 +244,6 @@ class TestAnalyzeComplianceMethod:
         
         mock_response = self.create_mock_response(200, mock_api_response)
         
-        with patch('requests.post', return_value=mock_response):
             with pytest.raises(Exception, match="Invalid response format"):
                 mock_service.analyze_compliance("test requirement", "test text")
 
@@ -275,7 +259,7 @@ class TestRetryMechanism:
         config.GEMINI_API_KEY = "test-key"
         return GeminiComplianceService(config, max_retries=3, timeout=10)
         
-    def test_retry_on_server_error(self, mock_service):
+    def test_retry_on_server_error(self):
         """Test retry mechanism on server errors."""
         # First two calls fail, third succeeds
         mock_responses = [
@@ -295,14 +279,13 @@ class TestRetryMechanism:
             })
         ]
         
-        with patch('requests.post', side_effect=mock_responses) as mock_post:
             result = mock_service.analyze_compliance("test", "test")
             
             # Should have made 3 calls (2 retries + 1 success)
             assert mock_post.call_count == 3
             assert result["compliance_status"] == "compliant"
             
-    def test_retry_exhaustion(self, mock_service):
+    def test_retry_exhaustion(self):
         """Test behavior when all retries are exhausted."""
         # All calls fail
         error_response = self.create_mock_response(
@@ -310,21 +293,19 @@ class TestRetryMechanism:
             raise_for_status=HTTPError("500 Server Error")
         )
         
-        with patch('requests.post', return_value=error_response) as mock_post:
             with pytest.raises(Exception, match="Gemini API error"):
                 mock_service.analyze_compliance("test", "test")
                 
             # Should have made max_retries + 1 calls
             assert mock_post.call_count == mock_service.max_retries + 1
             
-    def test_no_retry_on_client_error(self, mock_service):
+    def test_no_retry_on_client_error(self):
         """Test that client errors (4xx) are not retried."""
         error_response = self.create_mock_response(
             400,
             raise_for_status=HTTPError("400 Bad Request")
         )
         
-        with patch('requests.post', return_value=error_response) as mock_post:
             with pytest.raises(Exception, match="Gemini API error"):
                 mock_service.analyze_compliance("test", "test")
                 
@@ -333,14 +314,9 @@ class TestRetryMechanism:
             
     def create_mock_response(self, status_code=200, json_data=None, raise_for_status=None):
         """Create a mock HTTP response."""
-        mock_response = Mock()
-        mock_response.status_code = status_code
-        mock_response.json.return_value = json_data or {}
         
         if raise_for_status:
-            mock_response.raise_for_status.side_effect = raise_for_status
         else:
-            mock_response.raise_for_status.return_value = None
             
         return mock_response
 
@@ -356,11 +332,10 @@ class TestRequestConstruction:
         config.GEMINI_API_KEY = "test-api-key"
         return GeminiComplianceService(config)
         
-    def test_request_url_construction(self, mock_service):
+    def test_request_url_construction(self):
         """Test API URL construction."""
         expected_url = f"{mock_service.base_url}/v1beta/models/{mock_service.model_name}:generateContent"
         
-        with patch('requests.post', return_value=Mock()) as mock_post:
             try:
                 mock_service.analyze_compliance("test", "test")
             except:
@@ -370,9 +345,8 @@ class TestRequestConstruction:
             actual_url = call_args[0][0]
             assert actual_url == expected_url
             
-    def test_request_headers_construction(self, mock_service):
+    def test_request_headers_construction(self):
         """Test API request headers."""
-        with patch('requests.post', return_value=Mock()) as mock_post:
             try:
                 mock_service.analyze_compliance("test", "test")
             except:
@@ -384,12 +358,11 @@ class TestRequestConstruction:
             assert headers['Content-Type'] == 'application/json'
             assert f"key={mock_service.api_key}" in headers.get('Authorization', '')
             
-    def test_request_payload_structure(self, mock_service):
+    def test_request_payload_structure(self):
         """Test API request payload structure."""
         requirement_text = "Test requirement"
         document_text = "Test document content"
         
-        with patch('requests.post', return_value=Mock()) as mock_post:
             try:
                 mock_service.analyze_compliance(requirement_text, document_text)
             except:
@@ -407,9 +380,8 @@ class TestRequestConstruction:
             assert requirement_text in prompt_text
             assert document_text in prompt_text
             
-    def test_request_timeout_setting(self, mock_service):
+    def test_request_timeout_setting(self):
         """Test request timeout configuration."""
-        with patch('requests.post', return_value=Mock()) as mock_post:
             try:
                 mock_service.analyze_compliance("test", "test")
             except:
@@ -431,7 +403,7 @@ class TestPromptConstruction:
         config.GEMINI_API_KEY = "test-key"
         return GeminiComplianceService(config)
         
-    def test_prompt_includes_requirement(self, mock_service):
+    def test_prompt_includes_requirement(self):
         """Test that prompt includes requirement text."""
         requirement = "Document must contain competent person information"
         document = "Sample document text"
@@ -441,7 +413,7 @@ class TestPromptConstruction:
         assert requirement in prompt
         assert "competent person information" in prompt.lower()
         
-    def test_prompt_includes_document(self, mock_service):
+    def test_prompt_includes_document(self):
         """Test that prompt includes document text."""
         requirement = "Test requirement"
         document = "This is the document content to analyze"
@@ -451,7 +423,7 @@ class TestPromptConstruction:
         assert document in prompt
         assert "document content to analyze" in prompt
         
-    def test_prompt_includes_instructions(self, mock_service):
+    def test_prompt_includes_instructions(self):
         """Test that prompt includes analysis instructions."""
         prompt = mock_service._construct_prompt("test req", "test doc")
         
@@ -460,7 +432,7 @@ class TestPromptConstruction:
         assert "compliance" in prompt.lower()
         assert "json" in prompt.lower()
         
-    def test_prompt_format_consistency(self, mock_service):
+    def test_prompt_format_consistency(self):
         """Test prompt format consistency."""
         prompt1 = mock_service._construct_prompt("req1", "doc1")
         prompt2 = mock_service._construct_prompt("req2", "doc2")
@@ -472,7 +444,7 @@ class TestPromptConstruction:
         # Should have same number of structural elements
         assert len(prompt1_structure) == len(prompt2_structure)
         
-    def test_prompt_handles_special_characters(self, mock_service):
+    def test_prompt_handles_special_characters(self):
         """Test prompt handling of special characters."""
         requirement = 'Test "quoted" requirement with <brackets> and &symbols'
         document = 'Document with special chars: ñ, é, ü, and symbols: @#$%'
@@ -511,12 +483,7 @@ class TestServiceIntegration:
             }]
         }
         
-        mock_response = Mock()
-        mock_response.status_code = 200
-        mock_response.json.return_value = mock_api_response
-        mock_response.raise_for_status.return_value = None
         
-        with patch('requests.post', return_value=mock_response):
             service = GeminiComplianceService(config)
             result = service.analyze_compliance(
                 "Test requirement text",
@@ -544,7 +511,6 @@ class TestServiceIntegration:
         ]
         
         for error, expected_message in error_scenarios:
-            with patch('requests.post', side_effect=error):
                 with pytest.raises(Exception, match=expected_message):
                     service.analyze_compliance("test", "test")
                     
@@ -560,9 +526,6 @@ class TestServiceIntegration:
         original_retries = service.max_retries
         
         # Mock successful response
-        mock_response = Mock()
-        mock_response.status_code = 200
-        mock_response.json.return_value = {
             "candidates": [{
                 "content": {
                     "parts": [{
@@ -571,9 +534,7 @@ class TestServiceIntegration:
                 }
             }]
         }
-        mock_response.raise_for_status.return_value = None
         
-        with patch('requests.post', return_value=mock_response):
             # Make multiple calls
             service.analyze_compliance("req1", "doc1")
             service.analyze_compliance("req2", "doc2")

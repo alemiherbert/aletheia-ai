@@ -3,7 +3,6 @@ Tests for Prometheus metrics collection.
 """
 import pytest
 import time
-from unittest.mock import Mock, patch, MagicMock
 from prometheus_client import REGISTRY
 from app.utils.metrics import (
     MetricsCollector,

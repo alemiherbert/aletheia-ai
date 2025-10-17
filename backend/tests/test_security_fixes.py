@@ -7,7 +7,6 @@ import os
 import tempfile
 from datetime import datetime, timezone
 from io import BytesIO
-from unittest.mock import patch, MagicMock
 from sqlalchemy import text
 
 from app import create_app, db

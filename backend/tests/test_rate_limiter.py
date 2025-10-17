@@ -3,7 +3,6 @@ Tests for API rate limiting.
 """
 import pytest
 import time
-from unittest.mock import Mock, patch, MagicMock
 from flask import Flask, g
 from flask_limiter import Limiter
 from app.utils.rate_limiter import (
@@ -23,7 +22,6 @@ class TestGetUserIdentifier:
     def test_returns_user_id_when_authenticated(self, app):
         """Test returns user ID when user is authenticated."""
         with app.test_request_context():
-            g.current_user = Mock(id=123)
             identifier = get_user_identifier()
             assert identifier == '123'
     
@@ -218,12 +216,12 @@ class TestRateLimitHeaders:
         # First request
         response1 = client.get('/test')
         remaining1 = response1.headers.get('X-RateLimit-Remaining') or \
-                     response1.headers.get('RateLimit-Remaining')
+        response1.headers.get('RateLimit-Remaining')
         
         # Second request
         response2 = client.get('/test')
         remaining2 = response2.headers.get('X-RateLimit-Remaining') or \
-                     response2.headers.get('RateLimit-Remaining')
+        response2.headers.get('RateLimit-Remaining')
         
         if remaining1 and remaining2:
             assert int(remaining2) < int(remaining1)

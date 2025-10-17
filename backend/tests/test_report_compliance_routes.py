@@ -4,7 +4,6 @@ Integration tests for reports and compliance routes.
 import pytest
 import tempfile
 import json
-from unittest.mock import patch, MagicMock
 from flask_jwt_extended import create_access_token
 from pathlib import Path
 
@@ -38,7 +37,7 @@ class TestReportRoutes:
                 
                 headers = {'Authorization': f'Bearer {token}'}
                 response = client.post('/api/v1/reports/upload',
-                                      data=data,
+                data=data,
                                       headers=headers,
                                       content_type='multipart/form-data')
                 
@@ -72,7 +71,7 @@ class TestReportRoutes:
                 
                 headers = {'Authorization': f'Bearer {token}'}
                 response = client.post('/api/v1/reports/upload',
-                                      data=data,
+                data=data,
                                       headers=headers,
                                       content_type='multipart/form-data')
                 
@@ -152,17 +151,12 @@ class TestReportRoutes:
 class TestComplianceRoutes:
     """Test cases for compliance analysis API routes."""
     
-    @patch('app.compliance.routes.ParcComplianceAnalyzer')
-    def test_analyze_report_success(self, mock_analyzer_class, client, clean_db):
         """Test successful report compliance analysis."""
         user = create_test_user(role=UserRole.COMPLIANCE_OFFICER)
         project = create_test_project(user.id)
         report = create_test_report(project.id, user.id, status=ReportStatus.UPLOADED)
         
         # Mock analyzer
-        mock_analyzer = MagicMock()
-        mock_analyzer_class.return_value = mock_analyzer
-        mock_analyzer.analyze_report.return_value = {
             'overall_score': 85.5,
             'compliance_level': 'partially_compliant',
             'total_rules_checked': 10,
@@ -181,7 +175,7 @@ class TestComplianceRoutes:
         headers = {'Authorization': f'Bearer {token}'}
         
         response = client.post(f'/api/v1/compliance/analyze/{report.id}',
-                              headers=headers)
+        headers=headers)
         
         assert response.status_code == 200
         data = response.get_json()
@@ -203,7 +197,7 @@ class TestComplianceRoutes:
         headers = {'Authorization': f'Bearer {token}'}
         
         response = client.post(f'/api/v1/compliance/analyze/{report.id}',
-                              headers=headers)
+        headers=headers)
         
         assert response.status_code == 403
         
@@ -217,7 +211,7 @@ class TestComplianceRoutes:
         headers = {'Authorization': f'Bearer {token}'}
         
         response = client.post(f'/api/v1/compliance/analyze/{report.id}',
-                              headers=headers)
+        headers=headers)
         
         assert response.status_code == 400
         data = response.get_json()
@@ -234,7 +228,7 @@ class TestComplianceRoutes:
         headers = {'Authorization': f'Bearer {token}'}
         
         response = client.get(f'/api/v1/compliance/results/{project.id}',
-                             headers=headers)
+        headers=headers)
         
         assert response.status_code == 200
         data = response.get_json()
@@ -251,7 +245,7 @@ class TestComplianceRoutes:
         headers = {'Authorization': f'Bearer {token}'}
         
         response = client.get(f'/api/v1/compliance/results/detail/{compliance_result.id}',
-                             headers=headers)
+        headers=headers)
         
         assert response.status_code == 200
         data = response.get_json()
@@ -283,10 +277,6 @@ class TestComplianceRoutes:
         token = create_access_token(identity=user.id)
         headers = {'Authorization': f'Bearer {token}'}
         
-        with patch('app.compliance.routes.ParcComplianceAnalyzer') as mock_analyzer_class:
-            mock_analyzer = MagicMock()
-            mock_analyzer_class.return_value = mock_analyzer
-            mock_analyzer.analyze_report.return_value = {
                 'overall_score': 92.0,  # Better score than original
                 'compliance_level': 'compliant',
                 'total_rules_checked': 10,
@@ -302,7 +292,7 @@ class TestComplianceRoutes:
             }
             
             response = client.post(f'/api/v1/compliance/reanalyze/{report.id}',
-                                  headers=headers)
+            headers=headers)
             
             assert response.status_code == 200
             data = response.get_json()
@@ -319,14 +309,14 @@ class TestComplianceRoutes:
         
         # Test PDF export
         response = client.get(f'/api/v1/compliance/export/{compliance_result.id}?format=pdf',
-                             headers=headers)
+        headers=headers)
         
         assert response.status_code == 200
         assert response.content_type == 'application/pdf'
         
         # Test Excel export
         response = client.get(f'/api/v1/compliance/export/{compliance_result.id}?format=excel',
-                             headers=headers)
+        headers=headers)
         
         assert response.status_code == 200
         assert 'spreadsheet' in response.content_type or 'excel' in response.content_type

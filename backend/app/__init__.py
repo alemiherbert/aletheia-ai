@@ -318,10 +318,9 @@ def register_error_handlers(app):
         # This preserves transaction context for debugging
         try:
             if db.session.is_active:
-                # Check if we're in a nested transaction
-                if db.session.in_transaction():
-                    app.logger.warning("Rolling back active transaction due to exception")
-                    db.session.rollback()
+                # Rollback any active transaction
+                app.logger.warning("Rolling back active transaction due to exception")
+                db.session.rollback()
         except Exception as rollback_error:
             # If rollback itself fails, log it but don't crash
             app.logger.error(f"Failed to rollback session: {str(rollback_error)}", exc_info=True)

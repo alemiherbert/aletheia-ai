@@ -35,7 +35,7 @@ class TestAuthRoutes:
         }
         
         response = client.post('/api/v1/auth/register', 
-                              json=user_data,
+        json=user_data,
                               content_type='application/json')
         
         assert response.status_code == 201
@@ -59,7 +59,7 @@ class TestAuthRoutes:
         }
         
         response = client.post('/api/v1/auth/register', 
-                              json=incomplete_data,
+        json=incomplete_data,
                               content_type='application/json')
         
         assert response.status_code == 400
@@ -78,7 +78,7 @@ class TestAuthRoutes:
         }
         
         response = client.post('/api/v1/auth/register', 
-                              json=user_data,
+        json=user_data,
                               content_type='application/json')
         
         assert response.status_code == 400
@@ -96,7 +96,7 @@ class TestAuthRoutes:
         }
         
         response = client.post('/api/v1/auth/register', 
-                              json=user_data,
+        json=user_data,
                               content_type='application/json')
         
         assert response.status_code == 400
@@ -117,7 +117,7 @@ class TestAuthRoutes:
         }
         
         response = client.post('/api/v1/auth/register', 
-                              json=user_data,
+        json=user_data,
                               content_type='application/json')
         
         assert response.status_code == 400
@@ -135,7 +135,7 @@ class TestAuthRoutes:
         }
         
         response = client.post('/api/v1/auth/login',
-                              json=login_data,
+        json=login_data,
                               content_type='application/json')
         
         assert response.status_code == 200
@@ -153,7 +153,7 @@ class TestAuthRoutes:
         }
         
         response = client.post('/api/v1/auth/login',
-                              json=login_data,
+        json=login_data,
                               content_type='application/json')
         
         assert response.status_code == 401
@@ -170,7 +170,7 @@ class TestAuthRoutes:
         }
         
         response = client.post('/api/v1/auth/login',
-                              json=login_data,
+        json=login_data,
                               content_type='application/json')
         
         assert response.status_code == 401
@@ -187,7 +187,7 @@ class TestAuthRoutes:
         }
         
         response = client.post('/api/v1/auth/login',
-                              json=login_data,
+        json=login_data,
                               content_type='application/json')
         
         assert response.status_code == 401

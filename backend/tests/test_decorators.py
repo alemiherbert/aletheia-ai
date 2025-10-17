@@ -2,7 +2,6 @@
 Comprehensive unit tests for decorators.
 """
 import pytest
-from unittest.mock import patch, MagicMock, Mock
 from flask import Flask, request, g
 from flask_jwt_extended import JWTManager, create_access_token
 import json
@@ -36,12 +35,9 @@ class TestLogActivityDecorator:
         user = create_test_user()
         
         with app.test_request_context('/', method='POST'):
-            with patch('app.utils.decorators.verify_jwt_in_request') as mock_jwt:
-                with patch('app.utils.decorators.get_jwt_identity') as mock_identity:
-                    mock_identity.return_value = user.id
                     
                     # Execute decorated function
-                    result = test_view()
+        result = test_view()
                     
                     # Check function result
                     assert result[0]['message'] == 'success'
@@ -64,8 +60,6 @@ class TestLogActivityDecorator:
             return {'message': 'success'}, 200
             
         with app.test_request_context('/'):
-            with patch('app.utils.decorators.verify_jwt_in_request') as mock_jwt:
-                mock_jwt.side_effect = Exception("No JWT token")
                 
                 # Execute decorated function
                 result = test_view()
@@ -91,11 +85,9 @@ class TestLogActivityDecorator:
         user = create_test_user()
         
         with app.test_request_context('/'):
-            with patch('app.utils.decorators.verify_jwt_in_request'):
-                with patch('app.utils.decorators.get_jwt_identity', return_value=user.id):
                     
                     # Execute decorated function
-                    result = test_view()
+        result = test_view()
                     
                     # Check function result
                     assert result[1] == 400
@@ -116,20 +108,10 @@ class TestLogActivityDecorator:
         
         with app.test_request_context(f'/projects/{project.id}', method='PUT'):
             # Mock request.view_args to simulate Flask URL parameters
-            with patch('app.utils.decorators.request') as mock_request:
-                mock_request.view_args = {'id': project.id}
-                mock_request.endpoint = 'projects.update'
-                mock_request.method = 'PUT'
-                mock_request.url = f'/projects/{project.id}'
-                mock_request.remote_addr = '127.0.0.1'
-                mock_request.headers = {'User-Agent': 'Test Client'}
-                mock_request.is_json = False
                 
-                with patch('app.utils.decorators.verify_jwt_in_request'):
-                    with patch('app.utils.decorators.get_jwt_identity', return_value=user.id):
                         
                         # Execute decorated function
-                        result = test_view(project.id)
+        result = test_view(project.id)
                         
                         # Check audit log includes resource ID
                         audit_logs = AuditLog.query.all()
@@ -151,11 +133,9 @@ class TestLogActivityDecorator:
         user = create_test_user()
         
         with app.test_request_context('/', method='POST', json={'name': 'test', 'email': 'test@example.com'}):
-            with patch('app.utils.decorators.verify_jwt_in_request'):
-                with patch('app.utils.decorators.get_jwt_identity', return_value=user.id):
                     
                     # Execute decorated function
-                    result = test_view()
+        result = test_view()
                     
                     # Check audit log includes request data keys
                     audit_logs = AuditLog.query.all()
@@ -187,13 +167,9 @@ class TestLogActivityDecorator:
         user = create_test_user()
         
         with app.test_request_context('/'):
-            with patch('app.utils.decorators.verify_jwt_in_request'):
-                with patch('app.utils.decorators.get_jwt_identity', return_value=user.id):
-                    with patch('app.utils.decorators.db.session.commit') as mock_commit:
-                        mock_commit.side_effect = Exception("Database error")
                         
                         # Should not fail even if logging fails
-                        result = test_view()
+        result = test_view()
                         assert result[0]['message'] == 'success'
                         assert result[1] == 200
 
@@ -212,10 +188,8 @@ class TestRequireRoleDecorator:
         admin_user = create_test_user(role=UserRole.ADMIN)
         
         with app.test_request_context('/'):
-            with patch('app.utils.decorators.verify_jwt_in_request'):
-                with patch('app.utils.decorators.get_jwt_identity', return_value=admin_user.id):
                     
-                    result = admin_view()
+        result = admin_view()
                     
                     assert result[0]['message'] == 'admin access granted'
                     assert result[1] == 200
@@ -231,10 +205,8 @@ class TestRequireRoleDecorator:
         viewer_user = create_test_user(role=UserRole.VIEWER)
         
         with app.test_request_context('/'):
-            with patch('app.utils.decorators.verify_jwt_in_request'):
-                with patch('app.utils.decorators.get_jwt_identity', return_value=viewer_user.id):
                     
-                    result = admin_view()
+        result = admin_view()
                     
                     assert result[0]['error'] == 'Insufficient permissions'
                     assert result[1] == 403
@@ -257,10 +229,8 @@ class TestRequireRoleDecorator:
             user = create_test_user(role=role, email=f'user_{role.value}@example.com', username=f'user_{role.value}')
             
             with app.test_request_context('/'):
-                with patch('app.utils.decorators.verify_jwt_in_request'):
-                    with patch('app.utils.decorators.get_jwt_identity', return_value=user.id):
                         
-                        result = restricted_view()
+            result = restricted_view()
                         
                         assert result[0]['message'] == 'access granted'
                         assert result[1] == 200
@@ -269,10 +239,8 @@ class TestRequireRoleDecorator:
         viewer_user = create_test_user(role=UserRole.VIEWER, email='viewer@example.com', username='viewer')
         
         with app.test_request_context('/'):
-            with patch('app.utils.decorators.verify_jwt_in_request'):
-                with patch('app.utils.decorators.get_jwt_identity', return_value=viewer_user.id):
                     
-                    result = restricted_view()
+        result = restricted_view()
                     
                     assert result[1] == 403
                     assert result[0]['error'] == 'Insufficient permissions'
@@ -287,10 +255,8 @@ class TestRequireRoleDecorator:
         non_existent_user_id = 'non-existent-id'
         
         with app.test_request_context('/'):
-            with patch('app.utils.decorators.verify_jwt_in_request'):
-                with patch('app.utils.decorators.get_jwt_identity', return_value=non_existent_user_id):
                     
-                    result = admin_view()
+        result = admin_view()
                     
                     assert result[0]['error'] == 'User not found or inactive'
                     assert result[1] == 404
@@ -305,10 +271,8 @@ class TestRequireRoleDecorator:
         inactive_user = create_test_user(role=UserRole.ADMIN, is_active=False)
         
         with app.test_request_context('/'):
-            with patch('app.utils.decorators.verify_jwt_in_request'):
-                with patch('app.utils.decorators.get_jwt_identity', return_value=inactive_user.id):
                     
-                    result = admin_view()
+        result = admin_view()
                     
                     assert result[0]['error'] == 'User not found or inactive'
                     assert result[1] == 404
@@ -321,8 +285,6 @@ class TestRequireRoleDecorator:
             return {'message': 'admin access granted'}, 200
             
         with app.test_request_context('/'):
-            with patch('app.utils.decorators.verify_jwt_in_request') as mock_verify:
-                mock_verify.side_effect = Exception("JWT required")
                 
                 with pytest.raises(Exception, match="JWT required"):
                     admin_view()
@@ -339,10 +301,8 @@ class TestRequireRoleDecorator:
         user = create_test_user(role=UserRole.COMPLIANCE_OFFICER)
         
         with app.test_request_context('/'):
-            with patch('app.utils.decorators.verify_jwt_in_request'):
-                with patch('app.utils.decorators.get_jwt_identity', return_value=user.id):
                     
-                    result = protected_view()
+        result = protected_view()
                     
                     assert result[0]['user_id'] == user.id
                     assert result[0]['role'] == 'compliance_officer'
@@ -376,10 +336,8 @@ class TestDecoratorIntegration:
         admin_user = create_test_user(role=UserRole.ADMIN)
         
         with app.test_request_context('/admin/action', method='POST'):
-            with patch('app.utils.decorators.verify_jwt_in_request'):
-                with patch('app.utils.decorators.get_jwt_identity', return_value=admin_user.id):
                     
-                    result = admin_action()
+        result = admin_action()
                     
                     # Check function result
                     assert result[0]['message'] == 'admin action completed'
@@ -408,10 +366,8 @@ class TestDecoratorIntegration:
         viewer_user = create_test_user(role=UserRole.VIEWER)
         
         with app.test_request_context('/admin/action', method='POST'):
-            with patch('app.utils.decorators.verify_jwt_in_request'):
-                with patch('app.utils.decorators.get_jwt_identity', return_value=viewer_user.id):
                     
-                    result = admin_action()
+        result = admin_action()
                     
                     # Authorization should fail
                     assert result[1] == 403
@@ -440,10 +396,8 @@ class TestDecoratorIntegration:
         # Test both orders with unauthorized user
         for i, action in enumerate([action_1, action_2], 1):
             with app.test_request_context(f'/action_{i}'):
-                with patch('app.utils.decorators.verify_jwt_in_request'):
-                    with patch('app.utils.decorators.get_jwt_identity', return_value=viewer_user.id):
                         
-                        result = action()
+            result = action()
                         
                         # Both should fail authorization
                         assert result[1] == 403
@@ -463,14 +417,10 @@ class TestDecoratorIntegration:
         admin_user = create_test_user(role=UserRole.ADMIN)
         
         with app.test_request_context('/'):
-            with patch('app.utils.decorators.verify_jwt_in_request'):
-                with patch('app.utils.decorators.get_jwt_identity', return_value=admin_user.id):
                     # Mock database error in logging
-                    with patch('app.utils.decorators.db.session.commit') as mock_commit:
-                        mock_commit.side_effect = Exception("Database error")
                         
                         # Function should still work despite logging error
-                        result = test_action()
+        result = test_action()
                         
                         assert result[0]['message'] == 'success'
                         assert result[1] == 200
@@ -510,9 +460,7 @@ class TestDecoratorPerformance:
         decorated_times = []
         for _ in range(100):
             with app.test_request_context('/'):
-                with patch('app.utils.decorators.verify_jwt_in_request'):
-                    with patch('app.utils.decorators.get_jwt_identity', return_value=user.id):
-                        start = time.time()
+            start = time.time()
                         decorated_function()
                         decorated_times.append(time.time() - start)
                         

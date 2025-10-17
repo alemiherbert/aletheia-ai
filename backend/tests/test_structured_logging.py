@@ -4,7 +4,6 @@ Tests for structured logging with correlation IDs.
 import pytest
 import json
 import logging
-from unittest.mock import Mock, patch
 from flask import Flask, g
 from app.utils.structured_logging import (
     CorrelationIdFilter,

@@ -27,7 +27,7 @@ class TestProjectRoutes:
         }
         
         response = client.post('/api/projects',
-                              json=project_data,
+        json=project_data,
                               headers=headers,
                               content_type='application/json')
         
@@ -45,7 +45,7 @@ class TestProjectRoutes:
         }
         
         response = client.post('/api/projects',
-                              json=project_data,
+        json=project_data,
                               content_type='application/json')
         
         assert response.status_code == 401
@@ -62,7 +62,7 @@ class TestProjectRoutes:
         }
         
         response = client.post('/api/projects',
-                              json=project_data,
+        json=project_data,
                               headers=headers,
                               content_type='application/json')
         
@@ -80,7 +80,7 @@ class TestProjectRoutes:
         }
         
         response = client.post('/api/projects',
-                              json=project_data,
+        json=project_data,
                               headers=headers,
                               content_type='application/json')
         
@@ -142,7 +142,7 @@ class TestProjectRoutes:
         }
         
         response = client.put(f'/api/v1/projects/{project.id}',
-                             json=update_data,
+        json=update_data,
                              headers=headers,
                              content_type='application/json')
         
@@ -163,7 +163,7 @@ class TestProjectRoutes:
         update_data = {'name': 'Unauthorized Update'}
         
         response = client.put(f'/api/v1/projects/{project.id}',
-                             json=update_data,
+        json=update_data,
                              headers=headers,
                              content_type='application/json')
         

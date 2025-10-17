@@ -5,7 +5,6 @@ import os
 import tempfile
 import pytest
 import uuid
-from unittest.mock import Mock, patch, MagicMock
 from flask import Flask
 from datetime import datetime
 
@@ -146,6 +145,24 @@ def create_test_report(project_id, uploaded_by, **kwargs):
     db.session.add(report)
     db.session.commit()
     return report
+
+
+@pytest.fixture(autouse=True)
+def clear_cache_before_test(app):
+    """Clear cache before each test."""
+    with app.app_context():
+        try:
+            from app.utils.caching import cache
+            cache.clear()
+        except Exception:
+            pass  # Cache might not be available
+    yield
+
+
+@pytest.fixture
+def app_with_health(app):
+    """Provide app with health check blueprint registered."""
+    return app
 
 
 @pytest.fixture
