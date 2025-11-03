@@ -1,357 +1,373 @@
-# Aletheia AI - Quick Start Guide
+# Quick Start Guide - Django Backend
 
-Get the Aletheia AI backend up and running in minutes!
+## 🚀 Get Started in 5 Minutes
 
-## Prerequisites
-
-- Docker and Docker Compose installed
-- Git installed
-- Gemini API key from Google Cloud
-
-## Quick Start with Docker (Recommended)
-
-### 1. Clone and Setup
-
+### Prerequisites
 ```bash
-# Clone repository
-git clone https://github.com/your-org/aletheia-ai.git
-cd aletheia-ai/backend
-
-# Copy environment template
-cp .env.example .env
+# Check versions
+python --version  # Should be 3.10+
+psql --version    # PostgreSQL 13+
+redis-cli ping    # Should return PONG
 ```
 
-### 2. Configure Environment
-
-Edit `.env` and add your Gemini API key:
+### Installation
 
 ```bash
-# Required: Add your Gemini API key
-GEMINI_API_KEY=your-actual-api-key-here
+# 1. Navigate to Django backend
+cd backend
 
-# Optional: Set production passwords (recommended)
-SECRET_KEY=$(python3 -c "import secrets; print(secrets.token_hex(32))")
-JWT_SECRET_KEY=$(python3 -c "import secrets; print(secrets.token_hex(32))")
-POSTGRES_PASSWORD=your-secure-postgres-password
-```
+# 2. Create virtual environment
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 
-### 3. Start Services
-
-```bash
-# Build and start all services
-docker-compose up -d
-
-# Watch logs
-docker-compose logs -f
-```
-
-### 4. Initialize Database
-
-```bash
-# Run database migrations
-docker-compose exec backend flask db upgrade
-
-# Create admin user (optional)
-docker-compose exec backend python -c "
-from app import create_app, db
-from app.models import User
-app = create_app()
-with app.app_context():
-    admin = User(username='admin', email='admin@example.com', role='admin')
-    admin.set_password('changeme123')
-    db.session.add(admin)
-    db.session.commit()
-    print('✅ Admin user created: admin / changeme123')
-"
-```
-
-### 5. Verify Installation
-
-```bash
-# Check health
-curl http://localhost:5000/api/health
-
-# Expected response:
-# {"status": "healthy", "timestamp": "...", "service": "Aletheia AI"}
-
-# Check detailed health
-curl http://localhost:5000/api/health/detailed
-
-# Access Flower (Celery monitoring)
-open http://localhost:5555
-
-# View metrics
-curl http://localhost:5000/metrics
-```
-
-## What's Running?
-
-After `docker-compose up -d`, you have:
-
-| Service | Port | Description |
-|---------|------|-------------|
-| Backend API | 5000 | Flask REST API |
-| PostgreSQL | 5432 | Database |
-| Redis | 6379 | Cache & Message Broker |
-| Celery Worker | - | Async Task Processing |
-| Celery Beat | - | Scheduled Tasks |
-| Flower | 5555 | Task Monitoring UI |
-
-## Quick Test
-
-### 1. Register a User
-
-```bash
-curl -X POST http://localhost:5000/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{
-    "username": "testuser",
-    "email": "test@example.com",
-    "password": "Test123!",
-    "role": "compliance_officer"
-  }'
-```
-
-### 2. Login
-
-```bash
-curl -X POST http://localhost:5000/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{
-    "username": "testuser",
-    "password": "Test123!"
-  }'
-
-# Save the access_token from response
-export TOKEN="your-access-token-here"
-```
-
-### 3. Create a Project
-
-```bash
-curl -X POST http://localhost:5000/api/projects \
-  -H "Authorization: Bearer $TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "Gold Exploration Project",
-    "project_code": "GOLD-2025-001",
-    "mineral_type": "gold",
-    "location": "Ghana"
-  }'
-```
-
-### 4. Upload and Analyze Report
-
-```bash
-# Upload a PDF report
-curl -X POST http://localhost:5000/api/reports \
-  -H "Authorization: Bearer $TOKEN" \
-  -F "file=@/path/to/your/report.pdf" \
-  -F "project_id=1" \
-  -F "report_type=exploration"
-
-# Get the report_id from response
-export REPORT_ID=1
-
-# Start async analysis
-curl -X POST http://localhost:5000/api/compliance/analyze/$REPORT_ID \
-  -H "Authorization: Bearer $TOKEN"
-
-# Check analysis status
-curl http://localhost:5000/api/reports/$REPORT_ID \
-  -H "Authorization: Bearer $TOKEN"
-```
-
-## Development Mode
-
-For local development without Docker:
-
-### 1. Install Dependencies
-
-```bash
-# Create virtual environment
-python3.11 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install packages
+# 3. Install dependencies
 pip install -r requirements.txt
+
+# 4. Copy environment file
+cp .env.example .env
+
+# 5. Edit .env with your values
+nano .env  # or use your favorite editor
 ```
 
-### 2. Start Required Services
+### Database Setup
 
 ```bash
-# Start PostgreSQL (if not using Docker)
-sudo systemctl start postgresql
+# Create database
+createdb aletheia
 
-# Start Redis
-sudo systemctl start redis
+# Run migrations
+python manage.py migrate
 
-# Or use Docker for just these services:
-docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=postgres postgres:15
-docker run -d -p 6379:6379 redis:7-alpine
+# Create superuser
+python manage.py createsuperuser
 ```
 
-### 3. Run Application
+### Run Services
 
 ```bash
-# Terminal 1: Flask API
-flask run --port 5000
+# Terminal 1: Django
+python manage.py runserver
 
 # Terminal 2: Celery Worker
-celery -A app.celery_config:celery worker --loglevel=info
+celery -A aletheia worker -l info
 
-# Terminal 3: Celery Beat
-celery -A app.celery_config:celery beat --loglevel=info
-
-# Terminal 4: Flower (optional)
-celery -A app.celery_config:celery flower --port=5555
+# Terminal 3: Celery Beat (optional)
+celery -A aletheia beat -l info
 ```
 
-## Troubleshooting
+## 📝 Environment Variables
 
-### Services Won't Start
-
-```bash
-# Check if ports are already in use
-sudo lsof -i :5000  # Backend
-sudo lsof -i :5432  # PostgreSQL
-sudo lsof -i :6379  # Redis
-
-# Stop conflicting services
-docker-compose down
-sudo systemctl stop postgresql redis
+### Required
+```env
+SECRET_KEY=your-secret-key-here
+DATABASE_URL=postgresql://user:password@localhost:5432/aletheia
+GEMINI_API_KEY=your-gemini-api-key
 ```
 
-### Database Connection Error
+### Optional
+```env
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+REDIS_URL=redis://localhost:6379/0
+CORS_ALLOWED_ORIGINS=http://localhost:3000
+```
 
+## 🔑 API Quick Reference
+
+### Base URL
+```
+http://localhost:8000/api/
+```
+
+### Authentication
+
+#### Register
 ```bash
-# Check PostgreSQL is running
-docker-compose ps postgres
+curl -X POST http://localhost:8000/api/auth/register/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@example.com",
+    "username": "testuser",
+    "password": "SecurePass123!",
+    "password_confirm": "SecurePass123!",
+    "first_name": "Test",
+    "last_name": "User",
+    "role": "project_manager"
+  }'
+```
 
-# View PostgreSQL logs
-docker-compose logs postgres
+#### Login
+```bash
+curl -X POST http://localhost:8000/api/auth/login/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@example.com",
+    "password": "SecurePass123!"
+  }'
+# Response: {"access": "...", "refresh": "...", "user": {...}}
+```
+
+#### Use Token
+```bash
+# Add to all requests:
+-H "Authorization: Bearer YOUR_ACCESS_TOKEN"
+```
+
+### Projects
+
+#### Create Project
+```bash
+curl -X POST http://localhost:8000/api/projects/ \
+  -H "Authorization: Bearer TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Gold Project",
+    "project_code": "GP-2025-001",
+    "location": "Northern Territory",
+    "mineral_type": "gold",
+    "status": "active"
+  }'
+```
+
+#### List Projects
+```bash
+curl -X GET http://localhost:8000/api/projects/ \
+  -H "Authorization: Bearer TOKEN"
+```
+
+### Reports
+
+#### Upload Report
+```bash
+curl -X POST http://localhost:8000/api/reports/upload/ \
+  -H "Authorization: Bearer TOKEN" \
+  -F "project=PROJECT_ID" \
+  -F "title=Q1 2025 Report" \
+  -F "file=@/path/to/report.pdf"
+```
+
+#### List Reports
+```bash
+curl -X GET http://localhost:8000/api/reports/ \
+  -H "Authorization: Bearer TOKEN"
+```
+
+### Compliance
+
+#### Run Analysis
+```bash
+curl -X POST http://localhost:8000/api/compliance/check/ \
+  -H "Authorization: Bearer TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "report_id": "REPORT_ID",
+    "parc_version": "2023"
+  }'
+```
+
+#### Get Results
+```bash
+curl -X GET http://localhost:8000/api/compliance/results/RESULT_ID/ \
+  -H "Authorization: Bearer TOKEN"
+```
+
+## 🛠️ Common Commands
+
+### Database
+```bash
+# Create migration
+python manage.py makemigrations
+
+# Apply migrations
+python manage.py migrate
+
+# Rollback migration
+python manage.py migrate app_name migration_name
 
 # Reset database
-docker-compose down -v
-docker-compose up -d postgres
-docker-compose exec backend flask db upgrade
+python manage.py flush
+
+# Database shell
+python manage.py dbshell
+```
+
+### Development
+```bash
+# Django shell
+python manage.py shell
+
+# Run tests
+pytest
+
+# Check for issues
+python manage.py check
+
+# Show URLs
+python manage.py show_urls  # if django-extensions installed
+```
+
+### User Management
+```bash
+# Create superuser
+python manage.py createsuperuser
+
+# Change password
+python manage.py changepassword username
+```
+
+### Static Files
+```bash
+# Collect static files
+python manage.py collectstatic
+
+# Clear cache
+python manage.py clear_cache  # if available
+```
+
+## 📚 Documentation URLs
+
+- API Docs: http://localhost:8000/api/docs/
+- ReDoc: http://localhost:8000/api/redoc/
+- Admin: http://localhost:8000/admin/
+
+## 🐛 Troubleshooting
+
+### Database Connection Error
+```bash
+# Check PostgreSQL is running
+sudo systemctl status postgresql
+
+# Check credentials in .env
+echo $DATABASE_URL
 ```
 
 ### Redis Connection Error
-
 ```bash
 # Check Redis is running
-docker-compose ps redis
+redis-cli ping
 
-# Test Redis connection
-docker-compose exec redis redis-cli ping
-# Expected: PONG
-
-# Restart Redis
-docker-compose restart redis
+# Check Redis URL
+echo $REDIS_URL
 ```
 
-### Celery Workers Not Processing
-
+### Celery Not Working
 ```bash
-# Check worker status
-docker-compose logs celery-worker
+# Check broker connection
+celery -A aletheia inspect ping
 
-# Restart workers
-docker-compose restart celery-worker celery-beat
-
-# Check worker is registered
-docker-compose exec backend celery -A app.celery_config:celery inspect active
+# Check active workers
+celery -A aletheia inspect active
 ```
 
-### Missing Gemini API Key
-
+### Import Errors
 ```bash
-# Verify API key is set
-docker-compose exec backend printenv | grep GEMINI
+# Reinstall dependencies
+pip install -r requirements.txt --force-reinstall
 
-# Update .env and restart
-docker-compose restart backend celery-worker
+# Check Python version
+python --version
 ```
 
-## Monitoring & Logs
-
+### Migration Conflicts
 ```bash
-# View all logs
-docker-compose logs -f
+# Show migrations
+python manage.py showmigrations
 
-# View specific service logs
-docker-compose logs -f backend
-docker-compose logs -f celery-worker
+# Fake a migration
+python manage.py migrate --fake app_name migration_name
 
-# Check health status
-curl http://localhost:5000/api/health/detailed | jq
-
-# View metrics
-curl http://localhost:5000/metrics
-
-# Access Flower dashboard
-open http://localhost:5555
+# Reset migrations (careful!)
+python manage.py migrate app_name zero
 ```
 
-## Stopping Services
+## 📊 Health Checks
 
+### Check Application Health
 ```bash
-# Stop all services
-docker-compose down
-
-# Stop and remove volumes (⚠️ deletes data)
-docker-compose down -v
-
-# Stop specific service
-docker-compose stop backend
+curl http://localhost:8000/api/health/
 ```
 
-## Next Steps
+### Check Database
+```bash
+python manage.py check --database default
+```
 
-1. **Explore the API**:
-   - Check `README.md` for full API documentation
-   - View `FEATURES.md` for detailed feature descriptions
+### Check Celery
+```bash
+celery -A aletheia inspect stats
+```
 
-2. **Configure for Production**:
-   - Read `DEPLOYMENT.md` for production setup
-   - Set secure passwords and API keys
-   - Configure CORS and rate limits
+## 🔒 Security Checklist
 
-3. **Monitor Performance**:
-   - Set up Prometheus/Grafana for metrics
-   - Configure log aggregation (ELK stack)
-   - Set up alerts for health checks
+- [ ] Change `SECRET_KEY` in production
+- [ ] Set `DEBUG=False` in production
+- [ ] Configure `ALLOWED_HOSTS` properly
+- [ ] Use HTTPS in production
+- [ ] Set up firewall rules
+- [ ] Enable rate limiting
+- [ ] Configure CORS properly
+- [ ] Use strong database passwords
+- [ ] Keep dependencies updated
+- [ ] Enable security middleware
 
-4. **Scale as Needed**:
-   ```bash
-   # Scale Celery workers
-   docker-compose up -d --scale celery-worker=4
+## 📈 Performance Tips
+
+1. **Use select_related/prefetch_related**
+   ```python
+   Project.objects.select_related('owner').all()
    ```
 
-## Getting Help
+2. **Add database indexes**
+   ```python
+   class Meta:
+       indexes = [models.Index(fields=['field_name'])]
+   ```
 
-- **Health Checks**: http://localhost:5000/api/health/detailed
-- **Logs**: `docker-compose logs -f backend`
-- **Documentation**: `README.md`, `FEATURES.md`, `DEPLOYMENT.md`
-- **Issues**: GitHub Issues page
+3. **Use caching**
+   ```python
+   from django.core.cache import cache
+   cache.set('key', 'value', 3600)
+   ```
 
-## API Documentation
+4. **Optimize queries**
+   ```bash
+   # Use Django Debug Toolbar
+   pip install django-debug-toolbar
+   ```
 
-Coming soon: Swagger UI at http://localhost:5000/api/docs
+5. **Monitor with logging**
+   ```python
+   import logging
+   logger = logging.getLogger(__name__)
+   logger.info('Message')
+   ```
 
-For now, see `README.md` for endpoint descriptions.
+## 🎯 Next Steps
+
+1. Read `README.md` for comprehensive docs
+2. Check `IMPLEMENTATION_GUIDE.md` for detailed setup
+3. Review `MIGRATION_COMPLETE_SUMMARY.md` for architecture
+4. Explore API at http://localhost:8000/api/docs/
+5. Try example requests above
+6. Build your first feature!
+
+## 💡 Tips
+
+- Use **Django Debug Toolbar** in development
+- Install **django-extensions** for extra commands
+- Use **ipython** for better shell experience
+- Enable **django-silk** for query profiling
+- Set up **pre-commit** hooks for code quality
+
+## 📞 Getting Help
+
+- Documentation: Check `/docs` folder
+- API Docs: http://localhost:8000/api/docs/
+- Django Docs: https://docs.djangoproject.com/
+- DRF Docs: https://www.django-rest-framework.org/
+- Stack Overflow: Tag with `django` and `django-rest-framework`
 
 ---
 
-**You're all set! 🎉**
-
-Your Aletheia AI backend is now running with:
-- ✅ Async task processing
-- ✅ Redis caching
-- ✅ Rate limiting
-- ✅ Health monitoring
-- ✅ Prometheus metrics
-- ✅ Structured logging
-- ✅ Circuit breakers
-- ✅ Production-ready Docker deployment
+**Happy Coding! 🚀**

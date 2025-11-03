@@ -1,321 +1,434 @@
-# Aletheia AI - Flask API
+# Aletheia AI - Django Backend
 
-AI-powered compliance checker for mining exploration reports against the Pan African Public Reporting Standard (PARC).
+**Mining Exploration Report Compliance Checker for PARC Standard**
 
-## Features
+A modern, scalable Django REST Framework backend for analyzing mining exploration reports against PARC (Public Accountability and Regulatory Compliance) standards using AI.
 
-### 🤖 **AI-Powered Analysis**
-- **Gemini 2.5 Flash Integration**: Advanced document understanding and reasoning
-- **Intelligent PDF Processing**: Native understanding of layouts, tables, and visual elements  
-- **Contextual Compliance Evaluation**: Deep reasoning about PARC rule requirements
-- **Evidence Extraction**: Specific text quotes supporting compliance findings
-- **Confidence Scoring**: AI confidence levels for reliable analysis
-- **Circuit Breakers**: Fault tolerance for external API calls
+## 🚀 Features
 
-### 📊 **Compliance Management**
-- **PARC 2023 Standard**: Complete digitized PARC rules with 97 compliance checks
-- **Real-time Scoring**: Detailed compliance scoring with rule-by-rule breakdown
-- **Structured Output**: Machine-readable JSON results for automation
-- **Priority Recommendations**: Actionable guidance for compliance improvement
-- **Audit Trail**: Complete activity logging and audit capabilities
-
-### 🔧 **System Features**
-- **User Authentication**: JWT-based authentication with role-based access control
+### Core Functionality
+- **User Management**: Role-based access control (Admin, Compliance Officer, Project Manager, Auditor, Viewer)
 - **Project Management**: Create and manage mining exploration projects
-- **Report Upload**: Upload PDF reports for compliance analysis
-- **Admin Dashboard**: Manage users and PARC rules
-- **Hybrid Analysis**: AI-powered with traditional pattern-matching fallback
+- **Report Upload**: Upload PDF/DOC/DOCX mining reports
+- **AI-Powered Analysis**: Automated compliance checking using Google Gemini AI
+- **Detailed Results**: Rule-by-rule compliance analysis with evidence
+- **Audit Trail**: Comprehensive logging of all system activities
 
-### ⚡ **Performance & Scalability** (New)
-- **Async Task Processing**: Celery-based async document analysis
-- **Redis Caching**: Smart caching for repeated analyses
-- **Batch Processing**: Parallel processing of multiple documents
-- **Rate Limiting**: API throttling and request limiting
-- **Webhook Notifications**: Event-driven notifications
+### Technical Features
+- **RESTful API**: Clean, well-documented API with Swagger/ReDoc
+- **Async Processing**: Celery task queue for long-running operations
+- **Caching**: Redis-based caching for improved performance
+- **Security**: JWT authentication, rate limiting, CORS support
+- **File Management**: Automatic file hashing, validation, and metadata extraction
+- **Database**: PostgreSQL with optimized queries and indexes
+- **Monitoring**: Built-in health checks and audit logging
 
-### 🛡️ **Security & Reliability** (New)
-- **Input Validation**: Comprehensive validation and sanitization
-- **Circuit Breakers**: Automatic failure recovery
-- **Exception Hierarchy**: Structured error handling
-- **File Security**: MIME type verification and malicious content detection
+## 📋 Requirements
 
-### 📊 **Monitoring & Observability** (New)
-- **Health Checks**: Comprehensive service health monitoring
-- **Prometheus Metrics**: Performance and usage metrics
-- **Structured Logging**: JSON logs with correlation IDs
-- **Request Tracking**: End-to-end request tracing
+- Python 3.10+
+- PostgreSQL 13+
+- Redis 6+
+- Google Gemini API key (for AI analysis)
 
-### 🐳 **Deployment** (New)
-- **Docker Support**: Complete containerized deployment
-- **Docker Compose**: Multi-service orchestration
-- **Celery Workers**: Scalable task processing
-- **Production Ready**: Gunicorn, health checks, graceful shutdown
+## 🛠️ Installation
 
-## Architecture
+### 1. Clone the Repository
 
-### Blueprints Structure
-- `/auth` - Authentication and user management
-- `/projects` - Project CRUD operations
-- `/reports` - Report upload and management
-- `/compliance` - PARC compliance analysis
-- `/rules` - PARC rules management (admin)
-- `/users` - User administration
-
-### User Roles
-- **Admin**: Full system access
-- **Compliance Officer**: Manage projects and run analyses
-- **Project Manager**: Create projects and upload reports
-- **Auditor**: View and review compliance results
-- **Viewer**: Read-only access
-
-## Installation
-
-1. **Clone and Navigate**
-   ```bash
-   cd backend
-   ```
-
-2. **Create Virtual Environment**
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-   ```
-
-3. **Install Dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Environment Configuration**
-   ```bash
-   cp .env.example .env
-   # Edit .env with your configuration
-   ```
-
-5. **🤖 AI Setup (Optional but Recommended)**
-   ```bash
-   # Get your Gemini API key from https://aistudio.google.com/apikey
-   export GEMINI_API_KEY='your-api-key-here'
-   
-   # Or add to your .env file
-   echo "GEMINI_API_KEY=your-api-key-here" >> .env
-   
-   # Test the integration
-   python test_gemini_integration.py
-   ```
-
-6. **Database Setup**
-   ```bash
-   flask db init
-   flask db migrate -m "Initial migration"
-   flask db upgrade
-   ```
-
-7. **Run Development Server**
-   ```bash
-   python run.py
-   ```
-
-The API will be available at `http://localhost:5000`
-
-## API Endpoints
-
-### Authentication
-- `POST /api/auth/register` - Register new user
-- `POST /api/auth/login` - User login
-- `POST /api/auth/refresh` - Refresh JWT token
-- `GET /api/auth/profile` - Get current user profile
-- `PUT /api/auth/profile` - Update profile
-- `POST /api/auth/change-password` - Change password
-- `POST /api/auth/logout` - Logout
-
-### Projects
-- `GET /api/projects` - List projects
-- `POST /api/projects` - Create project
-- `GET /api/projects/{id}` - Get project details
-- `PUT /api/projects/{id}` - Update project
-- `DELETE /api/projects/{id}` - Delete project
-- `POST /api/projects/{id}/archive` - Archive project
-- `GET /api/projects/stats` - Project statistics
-
-### Reports
-- `GET /api/reports` - List reports
-- `POST /api/reports` - Upload report
-- `GET /api/reports/{id}` - Get report details
-- `PUT /api/reports/{id}` - Update report metadata
-- `DELETE /api/reports/{id}` - Delete report
-- `GET /api/reports/{id}/download` - Download report file
-- `GET /api/reports/stats` - Report statistics
-
-### 🤖 AI-Powered Compliance Analysis
-- `POST /api/compliance/check/{report_id}` - **AI-powered PARC analysis**
-  ```json
-  {
-    "parc_version": "2023",
-    "rules_subset": ["PARC-COMP-001", "PARC-COMP-002"],
-    "force_reanalyze": false
-  }
-  ```
-- `GET /api/compliance/results` - List compliance results with AI insights
-- `GET /api/compliance/results/{id}` - Detailed results with evidence and confidence scores
-- `GET /api/compliance/standards` - Available PARC standards
-- `GET /api/compliance/rules/{version}` - Get PARC rules with AI validation methods
-- `GET /api/compliance/stats` - Compliance statistics and AI performance metrics
-
-### Rules Management (Admin)
-- `GET /api/rules/{version}` - List PARC rules
-- `POST /api/rules/{version}` - Create new rule
-- `GET /api/rules/{version}/{rule_id}` - Get rule details
-- `PUT /api/rules/{version}/{rule_id}` - Update rule
-- `DELETE /api/rules/{version}/{rule_id}` - Delete rule
-- `GET /api/rules/categories` - Rule categories
-- `POST /api/rules/validate` - Validate rules
-
-### User Management (Admin)
-- `GET /api/users` - List users
-- `POST /api/users` - Create user
-- `GET /api/users/{id}` - Get user details
-- `PUT /api/users/{id}` - Update user
-- `POST /api/users/{id}/deactivate` - Deactivate user
-- `POST /api/users/{id}/activate` - Activate user
-- `POST /api/users/{id}/reset-password` - Reset password
-- `GET /api/users/stats` - User statistics
-- `GET /api/users/{id}/audit-log` - User audit log
-
-### Health Check
-- `GET /api/health` - API health status
-
-## PARC Compliance Analysis
-
-The system analyzes mining reports against digitized PARC rules:
-
-### Rule Types
-- **presence_metadata**: Checks for required information (Competent Person details)
-- **content_validation**: Validates content requirements (experience, qualifications)
-- **validation_crosscheck**: Cross-references external requirements (RPO membership)
-- **presence_signature**: Verifies signatures and sign-offs
-
-### Compliance Levels
-- **Compliant**: 90%+ score, no critical failures
-- **Partially Compliant**: 70%+ score, minor issues only
-- **Non-Compliant**: <70% score or critical failures
-
-### Analysis Features
-- Rule-by-rule scoring with weights
-- AI confidence levels
-- Evidence extraction and location
-- Detailed failure reasons
-- Actionable recommendations
-
-## File Structure
-
-```
-backend/
-├── app/
-│   ├── __init__.py          # App factory
-│   ├── config.py            # Configuration
-│   ├── models.py            # Database models
-│   ├── auth/                # Authentication blueprint
-│   ├── projects/            # Projects blueprint
-│   ├── reports/             # Reports blueprint
-│   ├── compliance/          # Compliance blueprint
-│   │   └── analyzer.py      # PARC analyzer engine
-│   ├── rules/               # Rules management blueprint
-│   ├── users/               # User management blueprint
-│   └── utils/               # Utilities and decorators
-├── parc_rules/              # PARC rules JSON files
-│   └── 2023/
-│       ├── batch01.json
-│       └── ...
-├── uploads/                 # Uploaded files directory
-├── run.py                   # Application entry point
-├── requirements.txt         # Python dependencies
-└── .env.example            # Environment variables template
-```
-
-## Development
-
-### Database Migrations
 ```bash
-flask db migrate -m "Description"
-flask db upgrade
+git clone https://github.com/alemiherbert/aletheia-ai.git
+cd aletheia-ai/backend_django
 ```
 
-### Testing
+### 2. Create Virtual Environment
+
 ```bash
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Environment Configuration
+
+Create a `.env` file:
+
+```env
+# Django
+SECRET_KEY=your-secret-key-here
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+
+# Database
+DATABASE_URL=postgresql://user:password@localhost:5432/aletheia
+
+# Redis
+REDIS_URL=redis://localhost:6379/0
+
+# Celery
+CELERY_BROKER_URL=redis://localhost:6379/0
+CELERY_RESULT_BACKEND=redis://localhost:6379/0
+
+# Gemini AI
+GEMINI_API_KEY=your-gemini-api-key
+GEMINI_MODEL=gemini-2.0-flash-exp
+
+# CORS
+CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
+
+# JWT
+JWT_ACCESS_TOKEN_LIFETIME=1  # hours
+JWT_REFRESH_TOKEN_LIFETIME=30  # days
+```
+
+### 5. Database Setup
+
+```bash
+# Create database
+createdb aletheia
+
+# Run migrations
+python manage.py migrate
+
+# Create superuser
+python manage.py createsuperuser
+```
+
+### 6. Load PARC Rules (Optional)
+
+```bash
+python manage.py load_parc_rules
+```
+
+## 🚀 Running the Application
+
+### Development Mode
+
+```bash
+# Terminal 1: Django development server
+python manage.py runserver
+
+# Terminal 2: Celery worker
+celery -A aletheia worker -l info
+
+# Terminal 3: Celery beat (scheduled tasks)
+celery -A aletheia beat -l info
+```
+
+Access the application:
+- API: http://localhost:8000/api/
+- Admin: http://localhost:8000/admin/
+- API Docs: http://localhost:8000/api/docs/
+
+### Production Mode
+
+```bash
+# Collect static files
+python manage.py collectstatic --noinput
+
+# Run with Gunicorn
+gunicorn aletheia.wsgi:application --bind 0.0.0.0:8000 --workers 4
+
+# Run Celery with supervisor or systemd
+celery -A aletheia worker -l info --concurrency 4
+celery -A aletheia beat -l info
+```
+
+## 📚 API Documentation
+
+### Authentication Endpoints
+
+#### Register
+```http
+POST /api/auth/register/
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "username": "username",
+  "password": "SecurePass123!",
+  "password_confirm": "SecurePass123!",
+  "first_name": "John",
+  "last_name": "Doe",
+  "role": "project_manager"
+}
+```
+
+#### Login
+```http
+POST /api/auth/login/
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "SecurePass123!"
+}
+```
+
+#### Logout
+```http
+POST /api/auth/logout/
+Authorization: Bearer {access_token}
+Content-Type: application/json
+
+{
+  "refresh": "{refresh_token}"
+}
+```
+
+### Project Endpoints
+
+#### List Projects
+```http
+GET /api/projects/
+Authorization: Bearer {access_token}
+```
+
+#### Create Project
+```http
+POST /api/projects/
+Authorization: Bearer {access_token}
+Content-Type: application/json
+
+{
+  "name": "Gold Exploration Project",
+  "project_code": "GP-2025-001",
+  "description": "Gold exploration in Northern Territory",
+  "location": "Northern Territory",
+  "mineral_type": "gold",
+  "status": "active"
+}
+```
+
+#### Get Project Details
+```http
+GET /api/projects/{project_id}/
+Authorization: Bearer {access_token}
+```
+
+### Report Endpoints
+
+#### Upload Report
+```http
+POST /api/reports/upload/
+Authorization: Bearer {access_token}
+Content-Type: multipart/form-data
+
+project: {project_id}
+title: "Q1 2025 Exploration Report"
+file: {file_upload}
+```
+
+#### List Reports
+```http
+GET /api/reports/?project_id={project_id}
+Authorization: Bearer {access_token}
+```
+
+### Compliance Endpoints
+
+#### Run Compliance Check
+```http
+POST /api/compliance/check/
+Authorization: Bearer {access_token}
+Content-Type: application/json
+
+{
+  "report_id": "{report_id}",
+  "parc_version": "2023",
+  "force_reanalyze": false
+}
+```
+
+#### Get Compliance Results
+```http
+GET /api/compliance/results/{result_id}/
+Authorization: Bearer {access_token}
+```
+
+## 🏗️ Project Structure
+
+```
+backend_django/
+├── aletheia/              # Main project settings
+│   ├── settings.py        # Django settings
+│   ├── urls.py            # URL routing
+│   ├── celery.py          # Celery configuration
+│   └── wsgi.py            # WSGI entry point
+├── authentication/        # User authentication
+│   ├── models.py          # User model
+│   ├── serializers.py     # DRF serializers
+│   ├── views.py           # API views
+│   └── urls.py            # URL routes
+├── projects/              # Project management
+│   ├── models.py          # Project model
+│   ├── serializers.py     # Serializers
+│   ├── views.py           # ViewSets
+│   └── urls.py            # Routes
+├── reports/               # Report management
+│   ├── models.py          # Report model
+│   ├── serializers.py     # Serializers
+│   ├── views.py           # ViewSets
+│   ├── tasks.py           # Celery tasks
+│   └── urls.py            # Routes
+├── compliance/            # Compliance checking
+│   ├── models.py          # Compliance models
+│   ├── serializers.py     # Serializers
+│   ├── views.py           # ViewSets
+│   ├── tasks.py           # Celery tasks
+│   ├── services/
+│   │   ├── analyzer.py    # PARC analyzer
+│   │   └── gemini_service.py  # AI integration
+│   └── urls.py            # Routes
+├── rules/                 # PARC rules management
+│   ├── models.py
+│   ├── views.py
+│   └── urls.py
+└── core/                  # Core utilities
+    ├── models.py          # AuditLog
+    ├── permissions.py     # Custom permissions
+    ├── middleware.py      # Custom middleware
+    └── utils/
+        └── validators.py  # Validation functions
+```
+
+## 🧪 Testing
+
+```bash
+# Run all tests
 pytest
-pytest --cov=app  # With coverage
+
+# Run with coverage
+pytest --cov=. --cov-report=html
+
+# Run specific test file
+pytest authentication/tests/test_views.py
+
+# Run specific test
+pytest authentication/tests/test_views.py::TestUserRegistration::test_register_success
 ```
 
-### Code Quality
-```bash
-# Format code
-black app/
-# Check imports
-isort app/
-# Lint code  
-flake8 app/
-```
+## 🔐 Security Features
 
-## Production Deployment
+- **JWT Authentication**: Secure token-based authentication
+- **Password Validation**: Strong password requirements with history tracking
+- **Rate Limiting**: Prevent brute force attacks
+- **CORS**: Configurable cross-origin resource sharing
+- **SQL Injection Prevention**: Django ORM protection
+- **XSS Protection**: Template auto-escaping
+- **CSRF Protection**: Built-in CSRF middleware
+- **Audit Logging**: Complete activity tracking
 
-1. **Environment Variables**: Configure production settings in `.env`
-2. **Database**: Use PostgreSQL for production
-3. **Web Server**: Deploy with Gunicorn + Nginx
-4. **Security**: 
-   - Change secret keys
-   - Configure CORS origins
-   - Enable HTTPS
-   - Set up proper file permissions
-5. **Monitoring**: Configure logging and monitoring
-6. **Backup**: Set up database and file backups
+## 📈 Performance Optimizations
 
-### Docker Deployment (Optional)
-```dockerfile
-FROM python:3.11-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-COPY . .
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "run:app"]
-```
+- **Database Indexing**: Optimized indexes for common queries
+- **Query Optimization**: select_related and prefetch_related
+- **Redis Caching**: Cached frequently accessed data
+- **Connection Pooling**: Efficient database connections
+- **Async Tasks**: Background processing with Celery
+- **File Chunking**: Efficient large file handling
 
-## 🤖 AI Integration Features
+## 🔧 Configuration
 
-### Gemini 2.5 Flash Capabilities
-- **Document Understanding**: Native PDF processing with layout awareness
-- **Contextual Reasoning**: Deep understanding of PARC rule requirements  
-- **Evidence Extraction**: Specific text quotes supporting findings
-- **Confidence Scoring**: AI confidence levels (0.0-1.0) for each analysis
-- **Structured Output**: Machine-readable JSON with nested compliance data
-- **Multi-language Support**: Analysis in multiple languages
-- **Large Document Support**: Up to 1000-page documents
-- **Batch Processing**: Efficient analysis of multiple reports
+### Database Settings
 
-### Analysis Features
+For production, use PostgreSQL with connection pooling:
+
 ```python
-# AI-powered analysis example
-from app.compliance.analyzer import ParcComplianceAnalyzer
-
-analyzer = ParcComplianceAnalyzer(config=config, use_ai=True)
-result = analyzer.analyze_report("mining_report.pdf")
-
-print(f"AI Model: {result['ai_model_version']}")
-print(f"Overall Score: {result['overall_score']:.1f}%")
-print(f"Confidence: {result['rule_results'][0]['ai_confidence']:.2f}")
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'aletheia',
+        'USER': 'aletheia_user',
+        'PASSWORD': 'secure_password',
+        'HOST': 'localhost',
+        'PORT': '5432',
+        'CONN_MAX_AGE': 600,
+        'OPTIONS': {
+            'connect_timeout': 10,
+        }
+    }
+}
 ```
 
-### Performance & Costs
-- **Analysis Speed**: 30-120 seconds per document
-- **Accuracy**: 85-95% agreement with expert reviewers  
-- **Cost**: ~$0.05-$2.00 per report (based on complexity)
-- **Reliability**: Automatic fallback to traditional methods
+### Celery Settings
 
-### Documentation
-- 📚 [Complete Integration Guide](./GEMINI_INTEGRATION.md)
-- 🧪 [Test Examples](./test_gemini_integration.py)
-- 💡 [Usage Examples](./gemini_integration_example.py)
+Configure Celery for production:
 
-## License
+```python
+CELERY_BROKER_URL = 'redis://localhost:6379/0'
+CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+CELERY_TASK_TIME_LIMIT = 30 * 60  # 30 minutes
+CELERY_WORKER_PREFETCH_MULTIPLIER = 4
+CELERY_WORKER_MAX_TASKS_PER_CHILD = 1000
+```
 
-Proprietary - Aletheia AI Mining Compliance System
+## 📊 Monitoring
+
+### Health Checks
+
+```http
+GET /api/health/
+```
+
+Returns:
+- Database connectivity
+- Cache connectivity
+- Storage availability
+
+### Logging
+
+Logs are stored in:
+- Console (development)
+- File: `logs/django.log`
+- Sentry (production, if configured)
+
+## 🚢 Deployment
+
+### Docker Deployment
+
+```bash
+# Build image
+docker build -t aletheia-django .
+
+# Run container
+docker-compose up -d
+```
+
+### Manual Deployment
+
+1. Set up PostgreSQL and Redis
+2. Install dependencies: `pip install -r requirements.txt`
+3. Configure environment variables
+4. Run migrations: `python manage.py migrate`
+5. Collect static files: `python manage.py collectstatic`
+6. Start Gunicorn: `gunicorn aletheia.wsgi:application`
+7. Start Celery workers
+8. Configure Nginx as reverse proxy
+
+## 📝 License
+
+[Your License Here]
+
+## 👥 Contributors
+
+- Herbert Alemi - Initial work
+
+## 🙏 Acknowledgments
+
+- Google Gemini AI for compliance analysis
+- Django and DRF communities
+- PARC standards organization
+
+## 📞 Support
+
+For issues and questions:
+- GitHub Issues: https://github.com/alemiherbert/aletheia-ai/issues
+- Email: herbert.alemi@example.com
+
+---
+
+**Built with ❤️ using Django REST Framework**
